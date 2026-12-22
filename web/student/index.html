@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>인공지능 신호등 | 학생용 설치 안내</title>
+  <link rel="icon" type="image/svg+xml" href="../icons/icon.svg">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#1a73e8">
+
+  <!-- Google Sans & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/google-sans" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/styles.css?v=20261222-2">
+</head>
+<body>
+  <!-- Gemini 스타일 실버틱 물결 그라데이션 배경 -->
+  <div class="gemini-silver-bg" aria-hidden="true">
+    <div class="silver-wave-layer"></div>
+    <div class="silver-wave-layer layer-2"></div>
+    <svg class="silver-ripple-svg" viewBox="0 0 1440 420" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="silverWaveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.18"/>
+          <stop offset="50%" stop-color="#ffffff" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.18"/>
+        </linearGradient>
+        <linearGradient id="silverWaveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.22"/>
+          <stop offset="50%" stop-color="#a5b4fc" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.32"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#silverWaveGrad1)" d="M0,192 C240,280 480,104 720,186 C960,268 1200,124 1440,198 L1440,420 L0,420 Z"/>
+      <path fill="url(#silverWaveGrad2)" d="M0,256 C300,170 600,320 900,234 C1140,165 1300,275 1440,242 L1440,420 L0,420 Z"/>
+    </svg>
+  </div>
+
+  <div class="app-shell">
+    <!-- 상단 미니멀 글래스 헤더 (레퍼런스 규격: 높이 65px 완전 고정) -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../" class="brand brand-link" title="역할 선택 화면으로 이동">
+          <img src="../icons/icon.svg" alt="인공지능 신호등" class="brand-icon">
+          <span class="brand-name">인공지능 신호등</span>
+          <span class="brand-role-badge student-badge">학생용</span>
+        </a>
+
+        <div class="header-controls">
+          <button
+            id="themeToggleBtn"
+            class="icon-btn"
+            type="button"
+            title="라이트/다크 모드 전환"
+            aria-label="라이트/다크 모드 전환"
+          >
+            <!-- 라이트 모드일 때 표시되는 달 아이콘 -->
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <!-- 다크 모드일 때 표시되는 해 아이콘 -->
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- ================================================================
+           1. 기본 대기 화면 (모달을 닫았을 때 보이는 화면)
+           ================================================================ -->
+      <section id="studentLandingView" class="role-selection-wrap">
+        <div class="hero-badge">
+          <span>🧑‍🎓</span>
+          <span>크롬북 전용 · 학생용 확장 프로그램</span>
+        </div>
+
+        <h1 class="hero-title" style="font-size:clamp(1.8rem, 4vw, 2.4rem);">
+          <span class="gemini-text">인공지능 신호등 설치</span>
+        </h1>
+
+        <p class="hero-subtitle" style="margin-bottom:28px;">
+          수업 중 화면 우측 상단에 신호등을 띄워주는 학생용 앱입니다.<br>
+          아래 버튼을 눌러 파일을 내려받고 안내에 따라 설치해주세요.
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+          <button id="openInstallModalBtn" class="btn btn-success" type="button" style="padding:13px 26px;">
+            ⬇️ 다운로드 창 다시 열기
+          </button>
+          <button id="jumpToGuideBtn" class="btn btn-secondary" type="button" style="padding:13px 22px;">
+            설치 후 실행 방법 보기 →
+          </button>
+        </div>
+
+        <div style="margin-top:24px;">
+          <a href="../" class="download-pill-btn">← 역할 선택 화면으로 돌아가기</a>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           2. 파일 설치 클릭 후 전환되는 "설치 후 실행 방법" 안내 화면
+           ================================================================ -->
+      <section id="studentGuideView" class="student-guide-wrap hidden">
+        <div class="guide-header-box">
+          <div class="hero-badge" style="margin-bottom:12px;">
+            <span>✅</span>
+            <span id="guideStatusBadge">다운로드가 시작되었습니다!</span>
+          </div>
+          <h1 class="guide-title">설치 후 실행 방법</h1>
+          <p class="guide-subtitle">
+            아래 5단계만 차례대로 따라 하면 1분 안에 크롬북에 설치되고 바로 사용할 수 있어요.
+          </p>
+        </div>
+
+        <ol class="install-steps-list">
+          <li class="install-step-card glass-card">
+            <div class="install-step-num">1</div>
+            <div class="install-step-content">
+              <h3>다운로드한 ZIP 파일 압축 풀기</h3>
+              <p>
+                크롬북 하단의 <strong>파일(Files)</strong> 앱을 열고 <strong>다운로드</strong> 폴더로 이동하세요.<br>
+                <code>ai-traffic-light-chromebook.zip</code> 파일을 더블클릭하거나 우클릭 → <strong>모두 압축 풀기</strong>를 눌러 폴더를 열어줍니다.
+              </p>
+            </div>
+          </li>
+
+          <li class="install-step-card glass-card">
+            <div class="install-step-num">2</div>
+            <div class="install-step-content">
+              <h3>크롬 확장 프로그램 관리 화면 열기</h3>
+              <p>
+                크롬 브라우저에서 <strong>새 탭</strong>을 열고, 아래 주소를 복사해 주소창에 붙여넣은 뒤 <strong>Enter</strong>를 누르세요.
+              </p>
+              <div class="copy-url-row">
+                <code class="copy-url-code" id="extensionsUrlText">chrome://extensions</code>
+                <button id="copyExtensionsUrlBtn" class="btn btn-primary copy-url-btn" type="button">
+                  주소 복사
+                </button>
+              </div>
+            </div>
+          </li>
+
+          <li class="install-step-card glass-card">
+            <div class="install-step-num">3</div>
+            <div class="install-step-content">
+              <h3>우측 상단 「개발자 모드」 켜기</h3>
+              <p>
+                방금 열린 확장 프로그램 화면의 <strong>오른쪽 위</strong>에 있는 <strong>「개발자 모드」</strong> 스위치를 클릭해 <strong>ON(파란색)</strong>으로 바꿔주세요.
+              </p>
+            </div>
+          </li>
+
+          <li class="install-step-card glass-card">
+            <div class="install-step-num">4</div>
+            <div class="install-step-content">
+              <h3>압축을 푼 폴더 불러오기</h3>
+              <p>
+                화면 왼쪽 위에 새로 나타난 <strong>「압축해제된 확장 프로그램을 로드합니다」</strong> 버튼을 누르고,<br>
+                1단계에서 압축을 풀어둔 <strong>인공지능 신호등 폴더</strong>를 선택해 <strong>열기</strong>를 누르세요.
+              </p>
+            </div>
+          </li>
+
+          <li class="install-step-card glass-card">
+            <div class="install-step-num">5</div>
+            <div class="install-step-content">
+              <h3>툴바에 고정하고 수업코드 등록하기</h3>
+              <p>
+                크롬 오른쪽 위의 <strong>퍼즐 아이콘(🧩)</strong>을 눌러 <strong>인공지능 신호등</strong> 옆 <strong>핀(📌)</strong>을 고정하세요.<br>
+                아이콘을 클릭해 <strong>학번(4자리) · 이름 · 선생님이 알려준 수업코드</strong>를 입력하면 바로 연결됩니다!
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="guide-tip-box">
+          <strong>💡 도움이 필요한가요?</strong>
+          <span>압축 푼 폴더 안에 <code>manifest.json</code> 파일이 보이는 폴더를 선택해야 정상적으로 등록됩니다.</span>
+        </div>
+
+        <div class="guide-actions">
+          <a
+            href="../downloads/ai-traffic-light-chromebook.zip"
+            download="ai-traffic-light-chromebook.zip"
+            class="btn btn-success"
+            id="redownloadZipBtn"
+          >
+            ⬇️ 파일 다시 다운로드
+          </a>
+          <button id="reopenModalFromGuideBtn" class="btn btn-secondary" type="button">
+            다운로드 창 열기
+          </button>
+          <a href="../" class="btn btn-secondary">
+            처음 화면으로
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- 페이지 하단 푸터 (레퍼런스 통일) -->
+    <footer class="site-footer">
+      <p>© Ma-Juhyeong · 지사중학교 | 인공지능 신호등</p>
+    </footer>
+  </div>
+
+  <!-- ================================================================
+       학생용 프로그램 다운로드 모달 팝업 (페이지 진입 시 자동 표시)
+       ================================================================ -->
+  <div id="studentDownloadModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="studentDownloadModalTitle">
+    <div class="modal-card student-modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+        <span class="class-badge student-badge">학생용 프로그램 다운로드</span>
+        <button id="closeStudentDownloadModal" class="delete-class-btn" type="button" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="student-modal-icon" aria-hidden="true">🚦</div>
+
+      <h2 id="studentDownloadModalTitle" style="margin:0 0 8px; font-size:1.35rem; font-weight:800; letter-spacing:-0.02em;">
+        인공지능 신호등 (학생용)
+      </h2>
+
+      <p style="margin:0 0 18px; font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">
+        크롬북에 설치하면 수업 중 선생님이 설정한 신호등이<br>
+        화면 우측 상단에 자동으로 표시됩니다.
+      </p>
+
+      <div class="student-file-meta">
+        <span>📦 <strong>ai-traffic-light-chromebook.zip</strong></span>
+        <span class="file-meta-tag">Chrome 확장 앱</span>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:18px;">
+        <a
+          href="../downloads/ai-traffic-light-chromebook.zip"
+          download="ai-traffic-light-chromebook.zip"
+          id="startInstallBtn"
+          class="btn btn-success"
+          style="width:100%; padding:14px; font-size:0.98rem; text-decoration:none;"
+        >
+          ⬇️ 파일 설치하기 (ZIP 다운로드)
+        </a>
+        <button id="modalSkipToGuideBtn" class="btn btn-secondary" type="button" style="width:100%;">
+          이미 받았어요 · 실행 방법 바로 보기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 컨테이너 -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="../js/student.js?v=20261222-2"></script>
+</body>
+</html>

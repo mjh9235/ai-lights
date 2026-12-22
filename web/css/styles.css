@@ -1312,3 +1312,222 @@ body {
 .hidden {
   display: none !important;
 }
+
+/* ==========================================================================
+   메인 역할 선택 · 학생용 다운로드 모달 · 설치 후 실행 안내 화면
+   ========================================================================== */
+.brand-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.role-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-role-badge.student-badge,
+.class-badge.student-badge {
+  background: var(--google-green-soft);
+  color: var(--google-green);
+}
+
+.student-modal-card {
+  text-align: center;
+  max-width: 460px;
+}
+
+.student-modal-icon {
+  font-size: 3.1rem;
+  line-height: 1;
+  margin: 4px 0 12px;
+}
+
+.student-file-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-color);
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  text-align: left;
+  flex-wrap: wrap;
+}
+
+.file-meta-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 980px;
+  background: var(--google-green-soft);
+  color: var(--google-green);
+}
+
+.student-guide-wrap {
+  width: 100%;
+  max-width: 760px;
+  margin: 8px auto 0;
+}
+
+.guide-header-box {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.guide-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 3.6vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.guide-subtitle {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.install-steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.install-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: 22px;
+}
+
+.install-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--google-blue);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(26, 115, 232, 0.28);
+}
+
+[data-theme="dark"] .install-step-num {
+  color: #0b1220;
+}
+
+.install-step-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.install-step-content h3 {
+  margin: 2px 0 6px;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.install-step-content p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.install-step-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  font-size: 0.85rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.copy-url-row {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.copy-url-code {
+  flex: 1;
+  min-width: 190px;
+  padding: 10px 14px !important;
+  border-radius: 12px !important;
+  font-size: 0.92rem !important;
+  font-weight: 700;
+  background: var(--input-bg) !important;
+  border: 1.5px solid var(--border-strong) !important;
+  color: var(--google-blue) !important;
+  user-select: all;
+}
+
+.copy-url-btn {
+  padding: 10px 16px;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.guide-tip-box {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--google-blue-soft);
+  border: 1px solid rgba(26, 115, 232, 0.22);
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  line-height: 1.5;
+}
+
+.guide-tip-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface-elevated);
+}
+
+.guide-actions {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.guide-actions a.btn {
+  text-decoration: none;
+}
+
+@media (max-width: 640px) {
+  .install-step-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .copy-url-btn {
+    width: 100%;
+  }
+}

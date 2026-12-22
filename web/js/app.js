@@ -819,7 +819,8 @@
     bindEvents();
 
     if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      const swPath = window.location.pathname.includes('/teacher') ? '../sw.js' : './sw.js';
+      navigator.serviceWorker.register(swPath).catch(() => {});
     }
 
     const saved = loadSession();
