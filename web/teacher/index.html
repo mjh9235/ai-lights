@@ -17,7 +17,7 @@
   <!-- Tone.js (신호등 & 타이머 차임벨) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
-  <link rel="stylesheet" href="../css/styles.css?v=20261222-4">
+  <link rel="stylesheet" href="../css/styles.css?v=20261222-5">
 </head>
 <body>
   <!-- Gemini 스타일 실버틱 물결 그라데이션 배경 -->
@@ -329,15 +329,15 @@
   </div>
 
   <!-- ================================================================
-       모달 2: 교사용 타이머 종료 알림 모달
+       모달 2: 교사용 타이머 종료 알림 창
        ================================================================ -->
   <div id="teacherTimeUpModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
-    <div class="modal-card" style="text-align:center;">
+    <div class="modal-card timeup-modal-card">
       <div style="font-size:3.6rem; margin-bottom:10px; animation:bounceClock 1.2s infinite;">⏰</div>
-      <h3 style="margin:0 0 8px; font-size:1.45rem; font-weight:800;">시간이 종료되었습니다!</h3>
-      <p style="margin:0 0 22px; font-size:0.9rem; color:var(--text-secondary); line-height:1.55;">
-        현재 모든 학생 크롬북 화면이 <strong>전체화면으로 잠금</strong>되어 다른 활동을 할 수 없습니다.<br>
-        아래 버튼으로 학생 잠금을 해제하거나, 모달만 닫고 잠금을 유지할 수 있습니다.
+      <h3 style="margin:0 0 10px; font-size:1.45rem; font-weight:800;">시간이 종료되었습니다!</h3>
+      <p class="timeup-modal-desc">
+        <span class="timeup-desc-line">현재 모든 학생 크롬북 화면이 <strong>전체화면으로 잠금</strong>되어 다른 활동을 할 수 없습니다.</span>
+        <span class="timeup-desc-line">아래 버튼으로 학생 잠금을 해제하거나, 창만 닫고 잠금을 유지할 수 있습니다.</span>
       </p>
       <div style="display:flex; flex-direction:column; gap:10px;">
         <button id="modalUnlockStudentsBtn" class="btn btn-primary" type="button" style="width:100%;">🔓 학생 화면 잠금 해제</button>

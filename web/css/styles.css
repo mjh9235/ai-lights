@@ -1404,6 +1404,32 @@ body {
   animation: modalScaleIn 0.24s cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
+/* 교사용 타이머 종료 알림 창 (한 문장씩 한 줄 배치) */
+.timeup-modal-card {
+  max-width: 560px;
+  text-align: center;
+}
+
+.timeup-modal-desc {
+  margin: 0 0 22px;
+  font-size: clamp(0.76rem, 1.8vw, 0.88rem);
+  color: var(--text-secondary);
+  line-height: 1.75;
+  letter-spacing: -0.02em;
+}
+
+.timeup-desc-line {
+  display: block;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .timeup-desc-line {
+    white-space: normal;
+    word-break: keep-all;
+  }
+}
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
