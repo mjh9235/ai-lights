@@ -94,7 +94,7 @@
       item.innerHTML = `
         <div>
           <div class="code-title">${cls ? `${formatClassRoom(cls.classRoom)} · ${cls.subject}` : '수업코드 연동 대기'}</div>
-          <div class="code-sub">코드: <strong>${code}</strong> ${isAct ? '· 🟢 구동 중' : '· 대기 중'}</div>
+          <div class="code-sub">코드: <strong>${code}</strong> ${isAct ? '· 🟢 실행 중' : '· 대기 중'}</div>
         </div>
         <button class="del-btn" type="button" title="삭제">✕</button>
       `;

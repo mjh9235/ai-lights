@@ -18,7 +18,7 @@
   const state = {
     session: null,          // { role: 'teacher', teacherId, name, subject, pin }
     teacherData: null,      // DB의 현재 교사 데이터
-    activeClassCode: null,  // 교사가 현재 선택/구동 중인 수업코드
+    activeClassCode: null,  // 교사가 현재 선택/실행 중인 수업코드
     activeClassData: null,  // 구독 중인 교사 활성 수업 데이터
     teacherUnsub: null,
     teacherTimerTick: null
@@ -307,14 +307,14 @@
         <div class="class-card-top">
           <span class="class-badge">${formatClassRoom(item.classRoom)}</span>
           <div style="display:flex; align-items:center; gap:4px;">
-            ${isActive ? '<span class="live-badge"><span class="live-pulse"></span>구동 중</span>' : ''}
+            ${isActive ? '<span class="live-badge"><span class="live-pulse"></span>실행 중</span>' : ''}
             <button class="delete-class-btn" type="button" title="수업코드 삭제" data-del="${item.code}">🗑️</button>
           </div>
         </div>
         <div class="class-subject">${escapeHtml(item.subject)}</div>
         <div class="class-meta">
           <span>수업코드 <span class="code-chip">${escapeHtml(item.code)}</span></span>
-          <span style="color:var(--google-blue); font-weight:700;">${isActive ? '선택됨' : '클릭해 구동 →'}</span>
+          <span style="color:var(--google-blue); font-weight:700;">${isActive ? '선택됨' : '클릭해 실행 →'}</span>
         </div>
       `;
 
