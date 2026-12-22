@@ -20,6 +20,7 @@
     teacherData: null,      // DB의 현재 교사 데이터
     activeClassCode: null,  // 교사가 현재 선택/실행 중인 수업코드
     activeClassData: null,  // 구독 중인 교사 활성 수업 데이터
+    selectedGradeFilter: 'all', // 수업 목록 학년 필터 ('all' | '1' | '2' | '3' ...)
     teacherUnsub: null,
     teacherTimerTick: null
   };
@@ -285,8 +286,23 @@
     renderTeacherControlStage();
   }
 
+  // 학반 세자리 숫자(예: 201)에서 짧은 표기(예: 2학년 1반) 및 학년('2') 추출
+  function formatClassRoomShort(code3) {
+    const s = String(code3 || '').trim();
+    if (/^\d{3}$/.test(s)) {
+      return `${parseInt(s[0], 10)}학년 ${parseInt(s.slice(1), 10)}반`;
+    }
+    return s;
+  }
+
+  function extractGrade(code3) {
+    const s = String(code3 || '').trim();
+    return /^\d{3}$/.test(s) ? s[0] : 'etc';
+  }
+
   function renderTeacherClassList() {
     const listEl = $('teacherClassList');
+    const filterEl = $('gradeFilterTabs');
     const codesObj = state.teacherData?.classCodes || {};
     // 1차: 학반 오름차순(숫자 자연 정렬), 2차: 과목명 오름차순(한글 가나다순)
     const entries = Object.values(codesObj).sort((a, b) => {
@@ -301,6 +317,10 @@
     });
 
     if (entries.length === 0) {
+      if (filterEl) {
+        filterEl.innerHTML = '';
+        filterEl.classList.add('hidden');
+      }
       listEl.innerHTML = `
         <div style="text-align:center; padding:28px 14px; border-radius:18px; background:var(--surface-subtle); border:1px dashed var(--border-strong); color:var(--text-secondary); font-size:0.86rem;">
           아직 등록된 수업코드가 없습니다.<br>우측 상단 <strong>＋ 수업코드</strong> 버튼을 눌러 추가해보세요.
@@ -308,23 +328,67 @@
       return;
     }
 
-    listEl.innerHTML = '';
+    // 학년별 개수 집계 및 필터 탭 렌더링 (2개 이상 학년이 등록된 경우에만 표시)
+    const gradeCounts = {};
     entries.forEach((item) => {
+      const g = extractGrade(item.classRoom);
+      gradeCounts[g] = (gradeCounts[g] || 0) + 1;
+    });
+    const grades = Object.keys(gradeCounts).sort((a, b) => a.localeCompare(b, 'ko', { numeric: true }));
+
+    if (state.selectedGradeFilter !== 'all' && !gradeCounts[state.selectedGradeFilter]) {
+      state.selectedGradeFilter = 'all';
+    }
+
+    if (filterEl) {
+      if (grades.length >= 2) {
+        filterEl.classList.remove('hidden');
+        filterEl.innerHTML = '';
+
+        const tabs = [{ key: 'all', label: `전체 ${entries.length}` }].concat(
+          grades.map((g) => ({
+            key: g,
+            label: g === 'etc' ? `기타 ${gradeCounts[g]}` : `${g}학년 ${gradeCounts[g]}`
+          }))
+        );
+
+        tabs.forEach((tab) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.role = 'tab';
+          btn.className = `grade-tab${state.selectedGradeFilter === tab.key ? ' active' : ''}`;
+          btn.textContent = tab.label;
+          btn.addEventListener('click', () => {
+            state.selectedGradeFilter = tab.key;
+            renderTeacherClassList();
+          });
+          filterEl.appendChild(btn);
+        });
+      } else {
+        filterEl.innerHTML = '';
+        filterEl.classList.add('hidden');
+      }
+    }
+
+    const visibleEntries =
+      state.selectedGradeFilter === 'all'
+        ? entries
+        : entries.filter((item) => extractGrade(item.classRoom) === state.selectedGradeFilter);
+
+    listEl.innerHTML = '';
+    visibleEntries.forEach((item) => {
       const isActive = state.activeClassCode === item.code;
       const card = document.createElement('div');
-      card.className = `class-card${isActive ? ' active' : ''}`;
+      card.className = `class-card compact${isActive ? ' active' : ''}`;
+      card.title = `${formatClassRoom(item.classRoom)} · ${item.subject} (수업코드: ${item.code})`;
       card.innerHTML = `
-        <div class="class-card-top">
-          <span class="class-badge">${formatClassRoom(item.classRoom)}</span>
-          <div style="display:flex; align-items:center; gap:4px;">
-            ${isActive ? '<span class="live-badge"><span class="live-pulse"></span>실행 중</span>' : ''}
-            <button class="delete-class-btn" type="button" title="수업코드 삭제" data-del="${item.code}">🗑️</button>
-          </div>
+        <div class="class-compact-left">
+          <span class="class-badge compact-badge">${escapeHtml(formatClassRoomShort(item.classRoom))}</span>
+          <span class="class-subject-inline">${escapeHtml(item.subject)}</span>
         </div>
-        <div class="class-subject">${escapeHtml(item.subject)}</div>
-        <div class="class-meta">
-          <span>수업코드 <span class="code-chip">${escapeHtml(item.code)}</span></span>
-          <span style="color:var(--google-blue); font-weight:700;">${isActive ? '선택됨' : '클릭해 실행 →'}</span>
+        <div class="class-compact-right">
+          ${isActive ? '<span class="live-badge compact-live"><span class="live-pulse"></span>실행 중</span>' : ''}
+          <button class="delete-class-btn" type="button" title="수업코드 삭제" data-del="${item.code}">🗑️</button>
         </div>
       `;
 

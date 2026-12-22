@@ -17,7 +17,7 @@
   <!-- Tone.js (신호등 & 타이머 차임벨) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
-  <link rel="stylesheet" href="../css/styles.css?v=20261222-8">
+  <link rel="stylesheet" href="../css/styles.css?v=20261222-9">
 </head>
 <body>
   <!-- Gemini 스타일 실버틱 물결 그라데이션 배경 -->
@@ -171,9 +171,12 @@
             </button>
           </div>
 
-          <div style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:14px; line-height:1.5;">
+          <div style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:12px; line-height:1.5;">
             수업을 선택하면 해당 클래스룸 학생의 크롬북 우측 상단에 인공지능 신호등이 고정됩니다.
           </div>
+
+          <!-- 학년별 필터 탭 (2개 학년 이상 등록 시 자동 표시) -->
+          <div id="gradeFilterTabs" class="grade-filter-tabs hidden" role="tablist" aria-label="학년 필터"></div>
 
           <div id="teacherClassList" class="class-list"></div>
         </aside>
@@ -378,6 +381,6 @@
   <script src="../js/config.js"></script>
   <script src="../js/sync-engine.js"></script>
   <script src="../js/audio.js"></script>
-  <script src="../js/app.js?v=20261222-5"></script>
+  <script src="../js/app.js?v=20261222-6"></script>
 </body>
 </html>

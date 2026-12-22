@@ -788,10 +788,64 @@ body {
   transform: translateY(-1px);
 }
 
+/* 학년별 필터 탭 */
+.grade-filter-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.grade-tab {
+  padding: 5px 11px;
+  border-radius: 980px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.grade-tab:hover {
+  border-color: var(--google-blue);
+  color: var(--text-primary);
+}
+
+.grade-tab.active {
+  background: var(--google-blue);
+  border-color: var(--google-blue);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .grade-tab.active {
+  color: #0b1220;
+}
+
+/* 수업 목록 내부 스크롤 (수업이 많아져도 페이지 높이 고정) */
 .class-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.class-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.class-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.class-list::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
 }
 
 .class-card {
@@ -802,6 +856,53 @@ body {
   border: 1.5px solid var(--border-color);
   cursor: pointer;
   transition: all 0.2s ease;
+}
+
+/* 슬림 1줄 수업 카드 (학반 + 과목명) */
+.class-card.compact {
+  padding: 10px 12px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.class-compact-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.compact-badge {
+  padding: 3px 9px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.class-subject-inline {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.class-compact-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.compact-live {
+  padding: 2px 7px;
+  font-size: 0.68rem;
+  white-space: nowrap;
 }
 
 .class-card:hover {
