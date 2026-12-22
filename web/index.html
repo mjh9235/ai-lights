@@ -43,36 +43,48 @@
   </div>
 
   <div class="app-shell">
-    <!-- 상단 헤더 -->
-    <header class="top-header">
-      <div class="brand-group" id="brandHomeBtn" title="인공지능 신호등 (교사용)">
-        <img src="./icons/icon.svg" alt="인공지능 신호등" class="brand-icon">
-        <div>
-          <div class="brand-title">
-            <span>인공지능 신호등</span>
-            <span class="class-badge" style="font-size:0.72rem; padding:3px 9px;">교사용</span>
-            <span class="google-dots" aria-hidden="true">
-              <span style="background:#4285F4"></span>
-              <span style="background:#EA4335"></span>
-              <span style="background:#FBBC04"></span>
-              <span style="background:#34A853"></span>
-            </span>
-          </div>
+    <!-- 상단 미니멀 글래스 헤더 (레퍼런스 규격: 높이 65px 완전 고정, 스크롤 시 따라오지 않음) -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand" id="brandHomeBtn" title="인공지능 신호등 (교사용)">
+          <img src="./icons/icon.svg" alt="인공지능 신호등" class="brand-icon">
+          <span class="brand-name">인공지능 신호등</span>
+          <span class="brand-role-badge">교사용</span>
         </div>
-      </div>
 
-      <div class="header-actions">
-        <button id="syncSettingsBtn" class="sync-pill" type="button" title="Firebase 실시간 서버 연결 설정">
-          <span id="syncDot" class="sync-dot"></span>
-          <span id="syncModeLabel">연결 확인 중</span>
-        </button>
+        <div class="header-controls">
+          <button id="syncSettingsBtn" class="sync-pill" type="button" title="Firebase 실시간 서버 연결 설정">
+            <span id="syncDot" class="sync-dot"></span>
+            <span id="syncModeLabel">연결 확인 중</span>
+          </button>
 
-        <button id="themeToggleBtn" class="icon-btn" type="button" title="라이트/다크 모드 전환" aria-label="테마 전환">
-          <span id="themeIcon">🌙</span>
-          <span id="themeLabel">다크</span>
-        </button>
+          <button id="headerAccountBtn" class="header-account-btn hidden" type="button"></button>
 
-        <button id="headerAccountBtn" class="icon-btn hidden" type="button"></button>
+          <button
+            id="themeToggleBtn"
+            class="icon-btn"
+            type="button"
+            title="라이트/다크 모드 전환"
+            aria-label="라이트/다크 모드 전환"
+          >
+            <!-- 라이트 모드일 때 표시되는 달 아이콘 -->
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <!-- 다크 모드일 때 표시되는 해 아이콘 -->
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -134,7 +146,7 @@
         </div>
 
         <div style="margin-top:20px; display:flex; justify-content:center;">
-          <a href="./downloads/ai-traffic-light-chromebook.zip" download class="icon-btn" style="text-decoration:none; padding:0 16px; height:38px; font-size:0.82rem;">
+          <a href="./downloads/ai-traffic-light-chromebook.zip" download class="download-pill-btn">
             ⬇️ 관리 콘솔 배포용 크롬북 확장 앱 (ZIP)
           </a>
         </div>
@@ -263,6 +275,11 @@
         </section>
       </section>
     </main>
+
+    <!-- 페이지 하단 푸터 (레퍼런스 통일) -->
+    <footer class="site-footer">
+      <p>© Ma-Juhyeong · 지사중학교 | 인공지능 신호등</p>
+    </footer>
   </div>
 
   <!-- ================================================================

@@ -75,8 +75,14 @@
     const t = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', t);
     localStorage.setItem(THEME_KEY, t);
-    $('themeIcon').textContent = t === 'dark' ? '☀️' : '🌙';
-    $('themeLabel').textContent = t === 'dark' ? '라이트' : '다크';
+
+    // SVG 아이콘은 CSS [data-theme="dark"] 규칙으로 자동 전환되므로 접근성 안내 문구만 업데이트
+    const toggleBtn = $('themeToggleBtn');
+    if (toggleBtn) {
+      const nextLabel = t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환';
+      toggleBtn.setAttribute('title', nextLabel);
+      toggleBtn.setAttribute('aria-label', nextLabel);
+    }
   }
 
   function initTheme() {
@@ -125,7 +131,8 @@
     const accBtn = $('headerAccountBtn');
     if (viewId === 'view-teacher-dashboard' && state.session) {
       accBtn.classList.remove('hidden');
-      accBtn.textContent = `👩‍🏫 ${state.session.name} (${state.session.subject}) · 로그아웃`;
+      accBtn.textContent = `👩‍🏫 ${state.session.name} · 로그아웃`;
+      accBtn.title = `${state.session.name} (${state.session.subject}) 선생님 · 클릭하여 로그아웃`;
     } else {
       accBtn.classList.add('hidden');
     }

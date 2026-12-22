@@ -5,6 +5,10 @@
 
 :root,
 [data-theme="light"] {
+  /* 레퍼런스 공통 레이아웃 규격 */
+  --page-max: 1000px;
+  --page-pad-x: clamp(16px, 3vw, 24px);
+
   --google-blue: #1a73e8;
   --google-blue-soft: #e8f0fe;
   --google-blue-hover: #1557b0;
@@ -185,7 +189,7 @@ body {
 }
 
 /* ==========================================================================
-   앱 쉘 & 상단 헤더
+   앱 쉘 & 상단 미니멀 글래스 헤더 (레퍼런스 규격: 높이 65px 완전 고정)
    ========================================================================== */
 .app-shell {
   position: relative;
@@ -195,71 +199,91 @@ body {
   flex-direction: column;
 }
 
-.top-header {
-  position: sticky;
-  top: 0;
-  z-index: 30;
+.site-header {
+  position: relative;
+  z-index: 50;
+  height: 65px;
+  background: var(--surface-glass);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.header-inner {
+  width: min(100%, var(--page-max));
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 var(--page-pad-x);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 24px;
-  background: var(--surface-glass);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border-color);
+  flex-wrap: nowrap;
 }
 
-.brand-group {
-  display: flex;
+.brand {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  height: 36px;
+  min-width: 0;
+  flex-shrink: 1;
   cursor: pointer;
 }
 
 .brand-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
   box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
 }
 
-.brand-title {
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.google-dots {
+.brand-name {
   display: inline-flex;
-  gap: 4px;
   align-items: center;
+  font-size: clamp(14px, 1.6vw, 16.5px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
 }
 
-.google-dots span {
-  width: 7px;
-  height: 7px;
-  border-radius: 9999px;
+.brand-role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 980px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  background: var(--google-blue-soft);
+  color: var(--google-blue);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.header-actions {
+.header-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .sync-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 9999px;
-  font-size: 0.78rem;
+  gap: 7px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 980px;
+  font-size: 12.5px;
   font-weight: 600;
+  white-space: nowrap;
   background: var(--surface-subtle);
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
@@ -273,36 +297,95 @@ body {
 }
 
 .sync-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
   background: #fbbc04;
+  flex-shrink: 0;
 }
 
 .sync-dot.online {
   background: #34a853;
-  box-shadow: 0 0 8px rgba(52, 168, 83, 0.7);
+  box-shadow: 0 0 0 3px var(--google-green-soft);
 }
 
+.header-account-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 980px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.header-account-btn:hover {
+  background: var(--surface-elevated);
+  border-color: var(--google-blue);
+}
+
+/* 레퍼런스 규격 원형 SVG 테마 토글 버튼 (36x36px) */
 .icon-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
+}
+
+.icon-btn:hover {
+  transform: scale(1.06);
+  border-color: var(--google-blue);
+}
+
+/* 라이트/다크 SVG 아이콘 자동 전환 */
+.icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+/* 크롬북 확장 앱 다운로드 캡슐 버튼 */
+.download-pill-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   height: 38px;
-  min-width: 38px;
-  padding: 0 12px;
-  border-radius: 9999px;
+  padding: 0 16px;
+  border-radius: 980px;
   border: 1px solid var(--border-color);
   background: var(--surface-card);
   color: var(--text-primary);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
-.icon-btn:hover {
+.download-pill-btn:hover {
   background: var(--surface-elevated);
   border-color: var(--google-blue);
   transform: translateY(-1px);
@@ -313,12 +396,41 @@ body {
    ========================================================================== */
 .main-container {
   flex: 1;
-  width: 100%;
-  max-width: 1180px;
+  width: min(100%, var(--page-max));
   margin: 0 auto;
-  padding: 28px 20px 56px;
+  padding: 28px var(--page-pad-x) 44px;
   display: flex;
   flex-direction: column;
+}
+
+/* 페이지 하단 푸터 (레퍼런스 규격 완전 통일) */
+.site-footer {
+  width: min(100%, var(--page-max));
+  margin: 0 auto;
+  text-align: center;
+  padding: 16px 24px 48px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .brand-role-badge {
+    display: none;
+  }
+
+  .header-controls {
+    gap: 6px;
+  }
+
+  .sync-pill,
+  .header-account-btn {
+    padding: 0 10px;
+    font-size: 11.5px;
+  }
 }
 
 .glass-card {
@@ -619,7 +731,7 @@ body {
    ========================================================================== */
 .teacher-dashboard {
   display: grid;
-  grid-template-columns: 350px minmax(0, 1fr);
+  grid-template-columns: 320px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
 }
