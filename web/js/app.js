@@ -288,7 +288,17 @@
   function renderTeacherClassList() {
     const listEl = $('teacherClassList');
     const codesObj = state.teacherData?.classCodes || {};
-    const entries = Object.values(codesObj).sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+    // 1차: 학반 오름차순(숫자 자연 정렬), 2차: 과목명 오름차순(한글 가나다순)
+    const entries = Object.values(codesObj).sort((a, b) => {
+      const roomA = String(a.classRoom || '').trim();
+      const roomB = String(b.classRoom || '').trim();
+      const roomCmp = roomA.localeCompare(roomB, 'ko', { numeric: true });
+      if (roomCmp !== 0) return roomCmp;
+
+      const subjA = String(a.subject || '').trim();
+      const subjB = String(b.subject || '').trim();
+      return subjA.localeCompare(subjB, 'ko');
+    });
 
     if (entries.length === 0) {
       listEl.innerHTML = `
