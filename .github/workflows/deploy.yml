@@ -1,0 +1,65 @@
+# 워크플로우 이름 (GitHub Actions 탭에 표시됩니다)
+name: Deploy AI Traffic Light to GitHub Pages
+
+# 언제 실행할지 정합니다
+on:
+  # main 브랜치에 코드가 푸시될 때마다 자동 실행
+  push:
+    branches: ["main"]
+  # GitHub Actions 탭에서 수동으로도 실행 버튼 활성화
+  workflow_dispatch:
+
+# GitHub Pages 배포에 필요한 최소 권한만 부여합니다 (보안 원칙)
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 동시에 여러 번 푸시될 때 이전 배포와 충돌하지 않게 순서대로 처리
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # 배포 대상 환경 이름과 배포 완료 후 표시될 사이트 주소
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # GitHub이 무료로 제공하는 우분투(Ubuntu) 가상 컴퓨터에서 실행
+    runs-on: ubuntu-latest
+    steps:
+      # 1단계: 저장소의 최신 소스 코드 가져오기
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2단계: web/ 폴더의 웹사이트와 크롬북 확장 앱(ZIP)을 배포용 폴더(_site)에 모으기
+      - name: Prepare static site and Chromebook extension ZIP
+        run: |
+          # 이전 빌드 잔여 폴더가 있으면 깨끗이 삭제
+          rm -rf _site
+          # 크롬북 확장 앱 ZIP 파일을 담을 downloads 폴더 생성
+          mkdir -p _site/downloads
+          # web/ 폴더 안의 모든 웹 파일(HTML, CSS, JS, 아이콘 등)을 _site/로 복사
+          cp -r web/. _site/
+          # GitHub Pages가 Jekyll 처리를 건너뛰고 정적 파일을 그대로 서빙하도록 빈 파일 생성
+          touch _site/.nojekyll
+          # chromebook-extension/ 폴더 안의 파일들을 압축해 배포용 ZIP 패키지 생성
+          (cd chromebook-extension && zip -r ../_site/downloads/ai-traffic-light-chromebook.zip .)
+
+      # 3단계: GitHub Pages 배포 환경 준비
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      # 4단계: 준비된 _site 폴더를 GitHub Pages 배포 묶음(아티팩트)으로 업로드
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      # 5단계: 실제 GitHub Pages 주소로 공개 배포
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
