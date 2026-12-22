@@ -17,7 +17,7 @@
   <!-- Tone.js (신호등 & 타이머 차임벨) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
-  <link rel="stylesheet" href="../css/styles.css?v=20261222-3">
+  <link rel="stylesheet" href="../css/styles.css?v=20261222-4">
 </head>
 <body>
   <!-- Gemini 스타일 실버틱 물결 그라데이션 배경 -->
@@ -261,11 +261,11 @@
 
                 <!-- 학생 화면 잠금 제어 바 -->
                 <div id="lockStatusBar" class="lock-status-bar">
-                  <div>
-                    <div id="lockStatusTitle" style="font-size:0.9rem; font-weight:700;">🔓 학생 화면 정상 활동 중</div>
-                    <div id="lockStatusDesc" style="font-size:0.78rem; color:var(--text-secondary);">타이머가 종료되면 학생 크롬북이 전체화면으로 잠깁니다.</div>
+                  <div class="lock-status-text">
+                    <div id="lockStatusTitle" class="lock-status-title">🔓 학생 화면 정상 활동 중</div>
+                    <div id="lockStatusDesc" class="lock-status-desc">타이머가 종료되면 학생 크롬북이 전체화면으로 잠깁니다.</div>
                   </div>
-                  <button id="manualLockToggleBtn" class="btn btn-danger" type="button" style="padding:9px 15px; font-size:0.84rem; white-space:nowrap;">즉시 잠금</button>
+                  <button id="manualLockToggleBtn" class="btn btn-danger lock-toggle-btn" type="button">즉시 잠금</button>
                 </div>
               </div>
             </div>
