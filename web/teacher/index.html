@@ -17,7 +17,7 @@
   <!-- Tone.js (신호등 & 타이머 차임벨) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
-  <link rel="stylesheet" href="../css/styles.css?v=20261222-7">
+  <link rel="stylesheet" href="../css/styles.css?v=20261222-8">
 </head>
 <body>
   <!-- Gemini 스타일 실버틱 물결 그라데이션 배경 -->
@@ -189,7 +189,7 @@
 
           <!-- 수업 선택됨: 실시간 제어판 -->
           <div id="activeClassControl" class="hidden">
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px; padding-bottom:16px; border-bottom:1px solid var(--border-color);">
+            <div class="active-class-header">
               <div>
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
                   <span id="activeClassRoomBadge" class="class-badge">2학년 1반 (201)</span>
@@ -201,8 +201,8 @@
                 </div>
               </div>
 
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button id="stopClassSessionBtn" class="btn btn-secondary" type="button">수업 종료 (학생 화면 닫기)</button>
+              <div class="active-class-actions">
+                <button id="stopClassSessionBtn" class="btn btn-secondary stop-session-btn" type="button">수업 종료 (학생 화면 닫기)</button>
               </div>
             </div>
 

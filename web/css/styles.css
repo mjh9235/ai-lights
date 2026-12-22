@@ -906,6 +906,30 @@ body {
   padding: 28px;
 }
 
+.active-class-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.active-class-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.stop-session-btn {
+  padding: 8px 15px;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+
 .stage-grid {
   display: grid;
   grid-template-columns: minmax(238px, 268px) minmax(0, 1fr);
