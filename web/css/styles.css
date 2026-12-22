@@ -1118,8 +1118,8 @@ body {
 
 .preset-row {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 2cqi, 8px);
   width: 100%;
 }
 
@@ -1130,7 +1130,7 @@ body {
   border: 1px solid var(--border-color);
   background: var(--google-blue-soft);
   color: var(--google-blue);
-  font-size: clamp(0.78rem, 2.8cqi, 0.9rem);
+  font-size: clamp(0.76rem, 2.8cqi, 0.9rem);
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
@@ -1146,17 +1146,19 @@ body {
   color: #0b1220;
 }
 
+/* 화면이 작아져도 '직접 설정' + 분/초 입력 + '적용' 버튼이 항상 같은 한 줄에 유지 */
 .custom-time-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 8px;
+  gap: clamp(4px, 1.8cqi, 8px);
   width: 100%;
+  min-width: 0;
 }
 
 .custom-time-label {
-  font-size: 0.82rem;
+  font-size: clamp(0.68rem, 2.4cqi, 0.82rem);
   color: var(--text-secondary);
   font-weight: 600;
   white-space: nowrap;
@@ -1166,33 +1168,36 @@ body {
 .custom-time-inputs {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: clamp(4px, 1.8cqi, 8px);
   flex-wrap: nowrap;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
 .time-input-unit {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 0.82rem;
+  gap: clamp(3px, 1cqi, 5px);
+  font-size: clamp(0.68rem, 2.4cqi, 0.82rem);
   font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
+  min-width: 0;
 }
 
-/* 브라우저별 number 스핀 화살표 차이 제거 및 균일 폭 유지 */
+/* 브라우저별 number 스핀 화살표 차이 제거 및 컨테이너 폭에 맞춘 비례 축소 */
 .time-input-unit input {
-  width: clamp(54px, 16cqi, 68px);
-  min-width: 50px;
-  padding: 9px 6px;
+  width: clamp(36px, 14cqi, 64px);
+  min-width: 34px;
+  padding: clamp(6px, 2cqi, 9px) 4px;
   border-radius: 12px;
   border: 1px solid var(--border-color);
   background: var(--input-bg);
   color: var(--text-primary);
   text-align: center;
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: clamp(0.76rem, 2.8cqi, 0.92rem);
   font-variant-numeric: tabular-nums;
   -moz-appearance: textfield;
   appearance: textfield;
@@ -1211,8 +1216,8 @@ body {
 }
 
 .custom-apply-btn {
-  padding: 9px 15px;
-  font-size: 0.82rem;
+  padding: clamp(6px, 2cqi, 9px) clamp(8px, 3cqi, 15px);
+  font-size: clamp(0.7rem, 2.4cqi, 0.82rem);
   white-space: nowrap;
   flex-shrink: 0;
   margin-left: auto;
@@ -1229,35 +1234,6 @@ body {
   min-width: 0;
   width: 100%;
   white-space: nowrap;
-}
-
-/* 타이머 패널 너비가 좁아질 때(반분할·태블릿·모바일·브라우저 확대) 자동 재배치 */
-@container timerpanel (max-width: 360px) {
-  .custom-time-label {
-    width: 100%;
-  }
-
-  .custom-time-inputs {
-    flex: 1;
-  }
-
-  .custom-apply-btn {
-    margin-left: 0;
-  }
-}
-
-@container timerpanel (max-width: 280px) {
-  .preset-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .custom-apply-btn {
-    width: 100%;
-  }
-
-  .timer-action-row {
-    grid-template-columns: 1fr;
-  }
 }
 
 .lock-status-bar {
