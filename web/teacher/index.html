@@ -17,7 +17,7 @@
   <!-- Tone.js (신호등 & 타이머 차임벨) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
-  <link rel="stylesheet" href="../css/styles.css?v=20261222-2">
+  <link rel="stylesheet" href="../css/styles.css?v=20261222-3">
 </head>
 <body>
   <!-- Gemini 스타일 실버틱 물결 그라데이션 배경 -->
@@ -218,11 +218,11 @@
               </div>
 
               <!-- 타이머 & 화면 잠금 제어 영역 -->
-              <div style="display:flex; flex-direction:column; gap:16px; width:100%;">
+              <div class="timer-column">
                 <div class="timer-panel">
-                  <div style="display:flex; align-items:center; justify-content:space-between;">
-                    <span style="font-size:0.86rem; font-weight:700; color:var(--text-secondary);">⏱️ 수업 타이머</span>
-                    <span id="timerStateBadge" style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">대기 중</span>
+                  <div class="timer-panel-header">
+                    <span class="timer-panel-title">⏱️ 수업 타이머</span>
+                    <span id="timerStateBadge" class="timer-state-badge">대기 중</span>
                   </div>
 
                   <div id="teacherTimerDisplay" class="timer-display">00:00</div>
@@ -236,18 +236,24 @@
                     <button class="preset-btn" type="button" data-minutes="20">20분</button>
                   </div>
 
-                  <!-- 직접 분/초 입력 -->
+                  <!-- 직접 분/초 입력 (브라우저·창 크기 무관 유동형 배치) -->
                   <div class="custom-time-row">
-                    <span style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">직접 설정</span>
-                    <input id="customMinInput" type="number" min="0" max="120" value="0" aria-label="분">
-                    <span style="font-size:0.82rem; font-weight:600;">분</span>
-                    <input id="customSecInput" type="number" min="0" max="59" value="30" aria-label="초">
-                    <span style="font-size:0.82rem; font-weight:600;">초</span>
-                    <button id="applyCustomTimeBtn" class="btn btn-secondary" type="button" style="padding:8px 14px; font-size:0.82rem; margin-left:auto;">적용</button>
+                    <span class="custom-time-label">직접 설정</span>
+                    <div class="custom-time-inputs">
+                      <label class="time-input-unit">
+                        <input id="customMinInput" type="number" min="0" max="120" value="0" inputmode="numeric" aria-label="분">
+                        <span>분</span>
+                      </label>
+                      <label class="time-input-unit">
+                        <input id="customSecInput" type="number" min="0" max="59" value="30" inputmode="numeric" aria-label="초">
+                        <span>초</span>
+                      </label>
+                    </div>
+                    <button id="applyCustomTimeBtn" class="btn btn-secondary custom-apply-btn" type="button">적용</button>
                   </div>
 
                   <!-- 시작 / 초기화 -->
-                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <div class="timer-action-row">
                     <button id="timerStartBtn" class="btn btn-primary" type="button">시작</button>
                     <button id="timerResetBtn" class="btn btn-secondary" type="button">초기화</button>
                   </div>

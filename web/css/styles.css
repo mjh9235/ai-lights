@@ -1038,20 +1038,52 @@ body {
   border-color: rgba(52, 168, 83, 0.34);
 }
 
-/* 타이머 박스 */
+/* 타이머 박스 (Container Query 기반 크로스 브라우저 유동형 레이아웃) */
+.timer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
 .timer-panel {
   width: 100%;
-  padding: 24px;
+  min-width: 0;
+  padding: clamp(16px, 3vw, 24px);
   border-radius: 24px;
   background: var(--surface-subtle);
   border: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
+  container-type: inline-size;
+  container-name: timerpanel;
+}
+
+.timer-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.timer-panel-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.timer-state-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .timer-display {
-  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  font-size: clamp(2.4rem, 11cqi, 3.6rem);
   font-weight: 800;
   letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
@@ -1071,18 +1103,21 @@ body {
 
 .preset-row {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
+  width: 100%;
 }
 
 .preset-btn {
+  min-width: 0;
   padding: 10px 4px;
   border-radius: 14px;
   border: 1px solid var(--border-color);
   background: var(--google-blue-soft);
   color: var(--google-blue);
-  font-size: 0.9rem;
+  font-size: clamp(0.78rem, 2.8cqi, 0.9rem);
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -1098,13 +1133,44 @@ body {
 
 .custom-time-row {
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: 10px 8px;
+  width: 100%;
 }
 
-.custom-time-row input {
-  width: 72px;
-  padding: 9px 10px;
+.custom-time-label {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.custom-time-inputs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.time-input-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* 브라우저별 number 스핀 화살표 차이 제거 및 균일 폭 유지 */
+.time-input-unit input {
+  width: clamp(54px, 16cqi, 68px);
+  min-width: 50px;
+  padding: 9px 6px;
   border-radius: 12px;
   border: 1px solid var(--border-color);
   background: var(--input-bg);
@@ -1112,6 +1178,71 @@ body {
   text-align: center;
   font-weight: 700;
   font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.time-input-unit input::-webkit-outer-spin-button,
+.time-input-unit input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.time-input-unit input:focus {
+  outline: none;
+  border-color: var(--google-blue);
+  box-shadow: 0 0 0 3px var(--google-blue-soft);
+}
+
+.custom-apply-btn {
+  padding: 9px 15px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.timer-action-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.timer-action-row .btn {
+  min-width: 0;
+  width: 100%;
+  white-space: nowrap;
+}
+
+/* 타이머 패널 너비가 좁아질 때(반분할·태블릿·모바일·브라우저 확대) 자동 재배치 */
+@container timerpanel (max-width: 360px) {
+  .custom-time-label {
+    width: 100%;
+  }
+
+  .custom-time-inputs {
+    flex: 1;
+  }
+
+  .custom-apply-btn {
+    margin-left: 0;
+  }
+}
+
+@container timerpanel (max-width: 280px) {
+  .preset-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .custom-apply-btn {
+    width: 100%;
+  }
+
+  .timer-action-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .lock-status-bar {
