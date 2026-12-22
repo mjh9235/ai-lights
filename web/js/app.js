@@ -5,6 +5,9 @@
   const SESSION_KEY = 'ai_traffic_teacher_session_v2';
   const HAS_REGISTERED_KEY = 'ai_traffic_teacher_registered_once_v1';
   const THEME_KEY = 'ai_traffic_theme_v1';
+  // 교사 신규 등록 암호의 SHA-256 해시값 (소스 코드에 평문 암호를 노출하지 않기 위함)
+  const TEACHER_REG_CODE_HASH =
+    '6eb4aa327c71ee8f9a7b4000adf5fab46e2c769f28ac03fab1aed85f39651982';
   const LIGHT_LABELS = window.AI_TRAFFIC_CONFIG?.defaultLightLabels || {
     red: 'AI 사용 금지 · 스스로 생각해요',
     yellow: '제한적 AI 활용 · 아이디어/피드백만',
@@ -151,11 +154,21 @@
     $('teacherLoginError').textContent = '';
   }
 
+  // 문자열을 SHA-256 16진수 해시로 변환 (교사 등록 코드 검증용)
+  async function sha256Hex(text) {
+    const encoded = new TextEncoder().encode(String(text || ''));
+    const hashBuffer = await crypto.subtle.digest('SHA-256', encoded);
+    return Array.from(new Uint8Array(hashBuffer))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+
   async function handleTeacherRegister(e) {
     e.preventDefault();
     const subject = $('regTeacherSubject').value.trim();
     const name = $('regTeacherName').value.trim();
     const pin = $('regTeacherPin').value.trim();
+    const regCode = $('regTeacherCode') ? $('regTeacherCode').value.trim() : '';
     const errEl = $('teacherRegError');
     errEl.textContent = '';
 
@@ -165,6 +178,22 @@
     }
     if (!/^\d{4}$/.test(pin)) {
       errEl.textContent = '핀넘버는 4자리 숫자로 입력해주세요.';
+      return;
+    }
+    if (!regCode) {
+      errEl.textContent = '교사 등록 코드를 입력해주세요.';
+      if ($('regTeacherCode')) $('regTeacherCode').focus();
+      return;
+    }
+
+    // 입력한 등록 코드를 SHA-256으로 해싱하여 지정된 등록 코드와 일치하는지 검증
+    const enteredHash = await sha256Hex(regCode);
+    if (enteredHash !== TEACHER_REG_CODE_HASH) {
+      errEl.textContent = '등록 코드가 올바르지 않습니다. 교사 등록 코드를 다시 확인해주세요.';
+      if ($('regTeacherCode')) {
+        $('regTeacherCode').value = '';
+        $('regTeacherCode').focus();
+      }
       return;
     }
 

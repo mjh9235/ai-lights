@@ -125,7 +125,7 @@
             <button class="btn btn-primary" type="submit" style="width:100%; padding:13px;">교사 로그인</button>
           </form>
 
-          <!-- 교사 신규 등록 폼 (과목명, 이름, 핀넘버 4자리) -->
+          <!-- 교사 신규 등록 폼 (과목명, 이름, 핀넘버 4자리, 등록 코드) -->
           <form id="teacherRegisterForm" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
             <div class="field-group">
               <label class="field-label" for="regTeacherSubject">과목명</label>
@@ -139,6 +139,11 @@
               <label class="field-label" for="regTeacherPin">핀넘버 (4자리 숫자)</label>
               <input id="regTeacherPin" class="field-input" type="password" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="예: 1234" required>
               <span class="field-hint">최초 등록 이후에는 이름과 핀넘버(4자리)만으로 로그인합니다.</span>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="regTeacherCode">등록 코드</label>
+              <input id="regTeacherCode" class="field-input" type="password" placeholder="교사 등록 코드 입력" required autocomplete="off">
+              <span class="field-hint">학교에서 안내받은 교사 전용 등록 코드를 입력해야 가입할 수 있습니다.</span>
             </div>
             <div id="teacherRegError" class="field-error"></div>
             <button class="btn btn-primary" type="submit" style="width:100%; padding:13px;">교사 등록하고 시작하기</button>
@@ -372,6 +377,6 @@
   <script src="../js/config.js"></script>
   <script src="../js/sync-engine.js"></script>
   <script src="../js/audio.js"></script>
-  <script src="../js/app.js?v=20261222-2"></script>
+  <script src="../js/app.js?v=20261222-3"></script>
 </body>
 </html>
