@@ -1017,21 +1017,28 @@ body {
 .light-status-banner {
   width: 100%;
   min-height: 74px;
-  padding: 12px 12px;
+  padding: 12px 10px;
   border-radius: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   font-weight: 700;
-  font-size: clamp(0.7rem, 1vw, 0.82rem);
+  font-size: clamp(0.64rem, 4.4cqi, 0.82rem);
   letter-spacing: -0.025em;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  word-break: keep-all;
   background: var(--surface-subtle);
   border: 1px solid var(--border-color);
   transition: all 0.25s ease;
+  container-type: inline-size;
+  container-name: lightbanner;
+}
+
+@container lightbanner (max-width: 195px) {
+  .light-status-banner {
+    white-space: normal;
+  }
 }
 
 .light-status-banner.red {
@@ -1240,12 +1247,14 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: clamp(8px, 2.5cqi, 12px);
   min-height: 74px;
-  padding: 12px 16px;
+  padding: 12px clamp(12px, 3.2cqi, 16px);
   border-radius: 18px;
   background: var(--surface-card);
   border: 1.5px solid var(--border-color);
+  container-type: inline-size;
+  container-name: lockbar;
 }
 
 .lock-status-text {
@@ -1258,27 +1267,41 @@ body {
 }
 
 .lock-status-title {
-  font-size: clamp(0.8rem, 1.15vw, 0.9rem);
+  font-size: clamp(0.74rem, 3.1cqi, 0.9rem);
   font-weight: 700;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  word-break: keep-all;
 }
 
 .lock-status-desc {
-  font-size: clamp(0.67rem, 0.92vw, 0.75rem);
+  font-size: clamp(0.6rem, 2.45cqi, 0.75rem);
   color: var(--text-secondary);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  word-break: keep-all;
 }
 
 .lock-toggle-btn {
-  padding: 9px 14px;
-  font-size: 0.82rem;
+  padding: clamp(7px, 2cqi, 9px) clamp(10px, 3cqi, 14px);
+  font-size: clamp(0.72rem, 2.6cqi, 0.82rem);
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+/* 초소형 폭에서도 글자가 절대 잘리지 않도록 단어 단위 줄바꿈 및 버튼 재배치 */
+@container lockbar (max-width: 310px) {
+  .lock-status-bar {
+    flex-wrap: wrap;
+  }
+
+  .lock-status-title,
+  .lock-status-desc {
+    white-space: normal;
+  }
+
+  .lock-toggle-btn {
+    width: 100%;
+  }
 }
 
 .lock-status-bar.locked {
