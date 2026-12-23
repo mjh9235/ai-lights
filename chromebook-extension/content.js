@@ -12,10 +12,18 @@
 
   const HOST_ID = 'ai-traffic-light-ext-host-root';
   const DEFAULT_LABELS = {
-    red: 'AI 사용 금지',
-    yellow: '제한적 AI 활용',
-    green: '자유로운 AI 활용'
+    red: 'AI 사용 금지 · 스스로 생각해요',
+    yellow: '제한적 AI 활용 · 아이디어/피드백만',
+    green: '자유로운 AI 활용 · 창의적으로 탐구해요'
   };
+
+  // 구두점(·, •, 쉼표, 마침표, 느낌표, 물음표 등)을 기준으로 깔끔하게 줄바꿈 처리
+  function formatLabelByPunctuation(text) {
+    return String(text || '')
+      .trim()
+      .replace(/\s*[·•]\s*/g, '\n')
+      .replace(/([,.!?;:])\s+/g, '$1\n');
+  }
 
   let hostEl = null;
   let shadow = null;
@@ -295,8 +303,10 @@
         font-size: 11.5px;
         font-weight: 700;
         text-align: center;
-        line-height: 1.35;
+        line-height: 1.45;
         padding: 0 4px;
+        white-space: pre-line;
+        word-break: keep-all;
       }
 
       .timer {
@@ -562,7 +572,8 @@
     shadow.getElementById('lightGreen').classList.toggle('active', light === 'green');
 
     const labels = activeClass.lightLabels || DEFAULT_LABELS;
-    shadow.getElementById('lightLabel').textContent = labels[light] || DEFAULT_LABELS[light] || '';
+    const rawLabel = labels[light] || DEFAULT_LABELS[light] || '';
+    shadow.getElementById('lightLabel').textContent = formatLabelByPunctuation(rawLabel);
 
     // 타이머 & 잠금 상태 판정
     const timer = activeClass.timer || {};
