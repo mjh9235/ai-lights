@@ -3,7 +3,9 @@
  * ---------------------------------------------------------------------
  * - 최초 등록 후 로그인 없이 자동 백그라운드 실행
  * - 등록된 모든 클래스룸 수업코드를 Firebase Realtime DB(SSE + 폴링 폴백)로 실시간 감시
- * - 교사가 수업을 선택하는 순간 열려 있는 모든 탭 + 새 탭에 실시간 브로드캐스트
+ * - 교사가 수업을 선택하는 순간 이미 열려 있던 모든 탭 + 새 탭 + 다른 창에 즉시 신호등 주입
+ * - 타이머 종료(또는 교사 잠금) 시 전용 전체화면 잠금 창(lock.html)을 최상단에 고정하고,
+ *   학생이 다른 탭/창을 열거나 잠금 창을 닫으려 해도 즉시 전체화면으로 강제 복귀
  */
 importScripts('config.js');
 
@@ -19,12 +21,21 @@ let firebaseUrl = '';
 let classStates = {};      // code -> classData
 let streamAborts = {};     // code -> AbortController
 
+// 전용 전체화면 잠금 창 관리 상태
+let lockWindowId = null;
+let isCreatingLockWindow = false;
+let lockEndTimer = null;
+
 function normalizeUrl(url) {
   return String(url || '').trim().replace(/\/+$/, '');
 }
 
 function normalizeCode(code) {
   return String(code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+}
+
+function isInjectableUrl(url) {
+  return Boolean(url && (url.startsWith('http://') || url.startsWith('https://')));
 }
 
 function setByPath(obj, path, value, merge = false) {
@@ -54,14 +65,82 @@ function getActiveClass() {
   return actives[0] || null;
 }
 
+function isClassLocked(activeClass) {
+  if (!activeClass || !activeClass.active) return false;
+  const timer = activeClass.timer || {};
+  return Boolean(
+    timer.isLocked || (timer.isRunning && timer.endTime && Date.now() >= timer.endTime)
+  );
+}
+
+// 타이머 종료 예정 시각에 정확히 잠금 창을 띄우기 위한 예약 타이머
+function scheduleLockCheck(activeClass) {
+  if (lockEndTimer) {
+    clearTimeout(lockEndTimer);
+    lockEndTimer = null;
+  }
+  if (!activeClass || !activeClass.active) return;
+  const timer = activeClass.timer || {};
+  if (timer.isRunning && timer.endTime && !timer.isLocked) {
+    const delayMs = timer.endTime - Date.now();
+    if (delayMs > 0 && delayMs <= 4 * 60 * 60 * 1000) {
+      lockEndTimer = setTimeout(() => {
+        broadcastStateToAllTabs();
+      }, delayMs + 80);
+    }
+  }
+}
+
+// ---------- 전용 전체화면 잠금 창(lock.html) 최상단 강제 유지 ----------
+async function ensureLockWindowOpen() {
+  const activeClass = getActiveClass();
+  if (!isClassLocked(activeClass)) {
+    await closeLockWindowIfOpen();
+    return;
+  }
+
+  // 이미 잠금 창이 열려 있다면 최상단 전체화면으로 강제 포커스
+  if (lockWindowId !== null) {
+    try {
+      await chrome.windows.update(lockWindowId, { focused: true, state: 'fullscreen' });
+      return;
+    } catch (_) {
+      lockWindowId = null;
+    }
+  }
+
+  if (isCreatingLockWindow) return;
+  isCreatingLockWindow = true;
+  try {
+    const win = await chrome.windows.create({
+      url: chrome.runtime.getURL('lock.html'),
+      type: 'popup',
+      state: 'fullscreen',
+      focused: true
+    });
+    lockWindowId = win?.id ?? null;
+  } catch (_) {
+    lockWindowId = null;
+  } finally {
+    isCreatingLockWindow = false;
+  }
+}
+
+async function closeLockWindowIfOpen() {
+  if (lockWindowId === null) return;
+  const idToClose = lockWindowId;
+  lockWindowId = null;
+  try {
+    await chrome.windows.remove(idToClose);
+  } catch (_) {}
+}
+
 function updateExtensionBadge(activeClass) {
   if (!activeClass) {
     chrome.action.setBadgeText({ text: '' });
     return;
   }
-  const timer = activeClass.timer || {};
-  const isLocked = Boolean(timer.isLocked || (timer.isRunning && timer.endTime && Date.now() >= timer.endTime));
-  if (isLocked) {
+  if (isClassLocked(activeClass)) {
     chrome.action.setBadgeText({ text: '잠금' });
     chrome.action.setBadgeBackgroundColor({ color: '#EA4335' });
     return;
@@ -76,9 +155,26 @@ function updateExtensionBadge(activeClass) {
   chrome.action.setBadgeBackgroundColor({ color: info.bg });
 }
 
+// 특정 탭에 상태 전달 (기존에 열려 있어 content.js가 없는 탭이면 즉시 주입 후 재전송)
+async function sendStateToTab(tab, payload) {
+  if (!tab?.id || !isInjectableUrl(tab.url)) return;
+  try {
+    await chrome.tabs.sendMessage(tab.id, payload);
+  } catch (_) {
+    try {
+      await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        files: ['content.js']
+      });
+      await chrome.tabs.sendMessage(tab.id, payload);
+    } catch (_) {}
+  }
+}
+
 async function broadcastStateToAllTabs() {
   const activeClass = getActiveClass();
   updateExtensionBadge(activeClass);
+  scheduleLockCheck(activeClass);
 
   const payload = {
     type: 'AI_TRAFFIC_STATE_UPDATE',
@@ -87,17 +183,20 @@ async function broadcastStateToAllTabs() {
     student: studentProfile
   };
 
+  // 잠금 여부에 따라 전용 전체화면 잠금 창 생성 또는 종료
+  if (isClassLocked(activeClass)) {
+    await ensureLockWindowOpen();
+  } else {
+    await closeLockWindowIfOpen();
+  }
+
   try {
     const tabs = await chrome.tabs.query({});
-    for (const tab of tabs) {
-      if (!tab.id || !tab.url || tab.url.startsWith('chrome://') || tab.url.startsWith('chrome-extension://')) {
-        continue;
-      }
-      chrome.tabs.sendMessage(tab.id, payload).catch(() => {});
-    }
+    await Promise.all(tabs.map((tab) => sendStateToTab(tab, payload)));
   } catch (_) {}
 
-  // 열려 있는 팝업에도 상태 전달
+  // 열려 있는 팝업 및 전용 잠금 창(lock.html)에도 상태 전달
+  chrome.runtime.sendMessage(payload).catch(() => {});
   chrome.runtime.sendMessage({
     type: 'AI_TRAFFIC_POPUP_SYNC',
     classStates,
@@ -223,7 +322,6 @@ async function sendStudentHeartbeat() {
 async function syncSubscriptions() {
   const codes = new Set((studentProfile?.classCodes || []).map(normalizeCode).filter(Boolean));
 
-  // 제거된 코드 스트림 중단
   Object.keys(streamAborts).forEach((code) => {
     if (!codes.has(code)) {
       stopStreamForCode(code);
@@ -306,19 +404,81 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (needResync) syncSubscriptions();
 });
 
-// 새 탭 열림 / 페이지 이동 완료 시 즉시 현재 신호등/잠금 상태 주입
+// 새 탭 열림 / 페이지 이동 완료 시 즉시 신호등 주입 및 잠금 창 최상단 복귀
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-  if (changeInfo.status === 'complete' && tab.url && !tab.url.startsWith('chrome://') && !tab.url.startsWith('chrome-extension://')) {
-    chrome.tabs.sendMessage(tabId, {
+  const activeClass = getActiveClass();
+  if (isClassLocked(activeClass)) {
+    ensureLockWindowOpen();
+  }
+  if (changeInfo.status === 'complete' && isInjectableUrl(tab.url)) {
+    sendStateToTab(tab, {
       type: 'AI_TRAFFIC_STATE_UPDATE',
-      activeClass: getActiveClass(),
+      activeClass,
       theme: currentTheme,
       student: studentProfile
-    }).catch(() => {});
+    });
   }
 });
 
-// Content Script / Popup 요청 응답
+// 다른 탭으로 전환할 때마다 신호등 즉시 동기화 & 잠금 중이면 잠금 창 강제 복귀
+chrome.tabs.onActivated.addListener(async ({ tabId }) => {
+  const activeClass = getActiveClass();
+  if (isClassLocked(activeClass)) {
+    await ensureLockWindowOpen();
+    return;
+  }
+  try {
+    const tab = await chrome.tabs.get(tabId);
+    await sendStateToTab(tab, {
+      type: 'AI_TRAFFIC_STATE_UPDATE',
+      activeClass,
+      theme: currentTheme,
+      student: studentProfile
+    });
+  } catch (_) {}
+});
+
+// 잠금 중 새 탭을 열려고 하면 즉시 잠금 창을 다시 최상단으로 복귀
+chrome.tabs.onCreated.addListener(() => {
+  if (isClassLocked(getActiveClass())) {
+    ensureLockWindowOpen();
+  }
+});
+
+// 다른 크롬 창으로 포커스를 옮기면 신호등 동기화 또는 잠금 창 즉시 최상단 복귀
+chrome.windows.onFocusChanged.addListener(async (windowId) => {
+  if (windowId === chrome.windows.WINDOW_ID_NONE) return;
+  const activeClass = getActiveClass();
+  if (isClassLocked(activeClass)) {
+    if (windowId !== lockWindowId) {
+      await ensureLockWindowOpen();
+    }
+    return;
+  }
+  try {
+    const tabs = await chrome.tabs.query({ active: true, windowId });
+    for (const tab of tabs) {
+      await sendStateToTab(tab, {
+        type: 'AI_TRAFFIC_STATE_UPDATE',
+        activeClass,
+        theme: currentTheme,
+        student: studentProfile
+      });
+    }
+  } catch (_) {}
+});
+
+// 잠금 중 학생이 전용 잠금 창을 닫으려 하면 즉시 다시 전체화면으로 재생성
+chrome.windows.onRemoved.addListener((closedWindowId) => {
+  if (closedWindowId === lockWindowId) {
+    lockWindowId = null;
+    if (isClassLocked(getActiveClass())) {
+      ensureLockWindowOpen();
+    }
+  }
+});
+
+// Content Script / Popup / lock.html 요청 응답
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === 'GET_CURRENT_STATE') {
     sendResponse({

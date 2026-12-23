@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>시간이 종료되었습니다 | 인공지능 신호등</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: 'Google Sans', 'Product Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #090d16 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .lock-card {
+      max-width: 560px;
+      width: calc(100% - 40px);
+      padding: 52px 36px;
+      border-radius: 32px;
+      background: rgba(30, 41, 59, 0.88);
+      border: 2px solid rgba(234, 67, 53, 0.65);
+      box-shadow: 0 0 96px rgba(234, 67, 53, 0.34), 0 28px 65px rgba(0, 0, 0, 0.68);
+      text-align: center;
+    }
+
+    .lock-clock {
+      font-size: 72px;
+      line-height: 1;
+      margin-bottom: 16px;
+      animation: bounce 1.4s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .lock-pill {
+      display: inline-block;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      background: rgba(234, 67, 53, 0.24);
+      border: 1px solid rgba(234, 67, 53, 0.58);
+      color: #fca5a5;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .lock-title {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .lock-desc {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: #cbd5e1;
+      word-break: keep-all;
+    }
+
+    .lock-sub {
+      margin-top: 22px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <main class="lock-card" role="alertdialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-clock" aria-hidden="true">⏰</div>
+    <div class="lock-pill">🔒 수업 타이머 종료 · 화면 고정됨</div>
+    <h1 id="lockTitle" class="lock-title">시간이 종료되었습니다</h1>
+    <p id="lockDesc" class="lock-desc">
+      활동을 멈추고 선생님의 안내를 기다려 주세요.<br>
+      선생님이 잠금을 해제하면 자동으로 화면이 열립니다.
+    </p>
+    <p class="lock-sub">이 창은 선생님이 잠금을 해제하기 전까지 닫히지 않습니다.</p>
+  </main>
+
+  <script src="lock.js"></script>
+</body>
+</html>
