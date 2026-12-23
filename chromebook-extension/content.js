@@ -70,15 +70,6 @@
     ]);
   }
 
-  function playTimeUpChime() {
-    playToneSequence([
-      { freq: 523.25, offset: 0, duration: 0.38, gain: 0.18 },
-      { freq: 659.25, offset: 0.28, duration: 0.38, gain: 0.18 },
-      { freq: 783.99, offset: 0.56, duration: 0.38, gain: 0.18 },
-      { freq: 1046.5, offset: 0.84, duration: 1.15, gain: 0.22 }
-    ]);
-  }
-
   // ---------- 유틸 ----------
   function formatClassRoom(code3) {
     const s = String(code3 || '').trim();
@@ -559,11 +550,13 @@
     const badgeText = `${activeClass.classRoom || ''} · ${activeClass.subject || ''}`.replace(/^\s*·\s*/, '');
     shadow.getElementById('classBadge').textContent = badgeText || 'AI 신호등';
 
-    // 신호등 상태 및 변경음
+    // 신호등 상태 및 변경음 (여러 탭이 열려 있어도 현재 보이는 탭에서만 1회 재생)
     const light = activeClass.light || 'green';
     const lightKey = `${activeClass.code}_${light}_${activeClass.lightUpdatedAt || 0}`;
     if (lastLightKey && lastLightKey !== lightKey) {
-      playClickChime();
+      if (document.visibilityState === 'visible') {
+        playClickChime();
+      }
     }
     lastLightKey = lightKey;
 
@@ -587,7 +580,7 @@
     if (shouldLock) {
       if (!wasLocked) {
         wasLocked = true;
-        playTimeUpChime();
+        // 타이머 종료음은 전용 전체화면 잠금 창(lock.js)에서만 1회 재생 (중복 재생 방지)
         applyLockBlocking(true);
       }
       shadow.getElementById('lockDesc').innerHTML =

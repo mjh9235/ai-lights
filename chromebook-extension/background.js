@@ -25,6 +25,7 @@ let streamAborts = {};     // code -> AbortController
 let lockWindowId = null;
 let isCreatingLockWindow = false;
 let lockEndTimer = null;
+let chimeConsumedForCurrentLock = false; // 현재 잠금 상태에서 종료음을 이미 1회 재생했는지 여부
 
 function normalizeUrl(url) {
   return String(url || '').trim().replace(/\/+$/, '');
@@ -127,6 +128,7 @@ async function ensureLockWindowOpen() {
 }
 
 async function closeLockWindowIfOpen() {
+  chimeConsumedForCurrentLock = false;
   if (lockWindowId === null) return;
   const idToClose = lockWindowId;
   lockWindowId = null;
@@ -481,12 +483,20 @@ chrome.windows.onRemoved.addListener((closedWindowId) => {
 // Content Script / Popup / lock.html 요청 응답
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === 'GET_CURRENT_STATE') {
+    const activeClass = getActiveClass();
+    let shouldPlayTimeUpChime = false;
+    // 전용 잠금 창(lock.html)이 처음 열릴 때만 이번 잠금 세션의 종료음을 1회 허용
+    if (msg.source === 'lock' && isClassLocked(activeClass) && !chimeConsumedForCurrentLock) {
+      chimeConsumedForCurrentLock = true;
+      shouldPlayTimeUpChime = true;
+    }
     sendResponse({
-      activeClass: getActiveClass(),
+      activeClass,
       classStates,
       theme: currentTheme,
       student: studentProfile,
-      firebaseUrl
+      firebaseUrl,
+      shouldPlayTimeUpChime
     });
     return true;
   }

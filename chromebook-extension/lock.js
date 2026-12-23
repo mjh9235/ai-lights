@@ -87,11 +87,11 @@
     }
   });
 
-  // 최초 로드 시 현재 상태 확인 및 효과음 재생
-  chrome.runtime.sendMessage({ type: 'GET_CURRENT_STATE' }, (resp) => {
+  // 최초 로드 시 현재 상태 확인 및 이번 잠금 세션의 종료음 1회 재생
+  chrome.runtime.sendMessage({ type: 'GET_CURRENT_STATE', source: 'lock' }, (resp) => {
     if (chrome.runtime.lastError || !resp) return;
     updateView(resp.activeClass);
-    if (isLockedState(resp.activeClass)) {
+    if (isLockedState(resp.activeClass) && resp.shouldPlayTimeUpChime) {
       playTimeUpChime();
     }
   });
