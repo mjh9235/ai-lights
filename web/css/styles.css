@@ -296,6 +296,26 @@ body {
   color: var(--text-primary);
 }
 
+/* 실제 실시간 서버 연결 중일 때 초록불 테두리 하이라이트 */
+.sync-pill.online {
+  border-color: rgba(52, 168, 83, 0.78);
+  background: rgba(52, 168, 83, 0.08);
+  color: #137333;
+  box-shadow: 0 0 0 2px rgba(52, 168, 83, 0.16), 0 0 12px rgba(52, 168, 83, 0.2);
+}
+
+.sync-pill.online:hover {
+  border-color: #34a853;
+  box-shadow: 0 0 0 3px rgba(52, 168, 83, 0.22), 0 0 16px rgba(52, 168, 83, 0.28);
+}
+
+[data-theme="dark"] .sync-pill.online {
+  border-color: rgba(52, 168, 83, 0.85);
+  background: rgba(52, 168, 83, 0.14);
+  color: #81c995;
+  box-shadow: 0 0 0 2px rgba(52, 168, 83, 0.2), 0 0 14px rgba(52, 168, 83, 0.26);
+}
+
 .sync-dot {
   width: 7px;
   height: 7px;

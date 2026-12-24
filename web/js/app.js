@@ -102,8 +102,9 @@
   // ---------- 연결 상태 배지 ----------
   function updateSyncBadge() {
     const isFb = SyncEngine.isFirebaseMode();
+    $('syncSettingsBtn').classList.toggle('online', isFb);
     $('syncDot').classList.toggle('online', isFb);
-    $('syncModeLabel').textContent = isFb ? 'Firebase 실시간 연결' : '로컬 데모 모드';
+    $('syncModeLabel').textContent = isFb ? '실시간 동기화' : '로컬 데모 모드';
   }
 
   // ---------- 세션 저장/불러오기 ----------
