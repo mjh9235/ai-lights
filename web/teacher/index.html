@@ -17,7 +17,7 @@
   <!-- Tone.js (신호등 & 타이머 차임벨) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
-  <link rel="stylesheet" href="../css/styles.css?v=20261224-2">
+  <link rel="stylesheet" href="../css/styles.css?v=20261224-3">
 </head>
 <body>
   <!-- Gemini 스타일 실버틱 물결 그라데이션 배경 -->
@@ -193,20 +193,20 @@
           <!-- 수업 선택됨: 실시간 제어판 -->
           <div id="activeClassControl" class="hidden">
             <div class="active-class-header">
-              <div>
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <div class="active-class-info">
+                <div class="active-class-badges">
                   <span id="activeClassRoomBadge" class="class-badge">2학년 1반 (201)</span>
                   <span class="live-badge"><span class="live-pulse"></span>학생 크롬북에 고정 표시 중</span>
                 </div>
-                <h2 id="activeClassHeading" style="margin:0; font-size:1.55rem; font-weight:800; letter-spacing:-0.02em;">정보</h2>
-                <div style="font-size:0.84rem; color:var(--text-secondary); margin-top:4px;">
-                  수업코드: <span id="activeClassCodeText" class="code-chip">ABC123</span>
+                <div class="active-class-title-row">
+                  <h2 id="activeClassHeading" class="active-class-heading">정보</h2>
+                  <span class="active-class-code">수업코드 <span id="activeClassCodeText" class="code-chip">ABC123</span></span>
                 </div>
               </div>
 
               <div class="active-class-actions">
                 <button id="presentationModeBtn" class="btn btn-secondary presentation-trigger-btn" type="button" title="전자칠판용 전체화면으로 신호등과 타이머 크게 보기">📺 크게 보기</button>
-                <button id="stopClassSessionBtn" class="btn btn-secondary stop-session-btn" type="button">수업 종료 (학생 화면 닫기)</button>
+                <button id="stopClassSessionBtn" class="btn btn-secondary stop-session-btn" type="button" title="수업을 종료하고 학생 크롬북 신호등을 닫습니다">수업 종료</button>
               </div>
             </div>
 
