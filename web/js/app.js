@@ -4,7 +4,11 @@
 (() => {
   const SESSION_KEY = 'ai_traffic_teacher_session_v2';
   const HAS_REGISTERED_KEY = 'ai_traffic_teacher_registered_once_v1';
+  const INVITE_ACCESS_KEY = 'ai_traffic_teacher_invite_access_v1';
   const THEME_KEY = 'ai_traffic_theme_v1';
+  // 교사 전용 초대 링크 키(?access=...)의 SHA-256 해시값
+  const TEACHER_INVITE_HASH =
+    '22fdef0960cf27e89baf3d64e5faf1549bfaa5929c70982a867c72177f64fc31';
   // 교사 신규 등록 암호의 SHA-256 해시값 (소스 코드에 평문 암호를 노출하지 않기 위함)
   const TEACHER_REG_CODE_HASH =
     '6eb4aa327c71ee8f9a7b4000adf5fab46e2c769f28ac03fab1aed85f39651982';
@@ -129,8 +133,9 @@
 
   // ---------- 화면 전환 (교사 전용) ----------
   function showView(viewId) {
-    ['view-teacher-auth', 'view-teacher-dashboard'].forEach((v) => {
-      $(v).classList.toggle('hidden', v !== viewId);
+    ['view-teacher-locked', 'view-teacher-auth', 'view-teacher-dashboard'].forEach((v) => {
+      const el = $(v);
+      if (el) el.classList.toggle('hidden', v !== viewId);
     });
 
     const accBtn = $('headerAccountBtn');
@@ -1127,6 +1132,29 @@
     });
   }
 
+  // 전용 초대 링크(?access=...) 검증 및 브라우저 인증 상태 저장
+  async function verifyTeacherInviteAccess() {
+    // 이미 이 브라우저에서 유효한 초대 링크로 인증된 경우 통과
+    if (localStorage.getItem(INVITE_ACCESS_KEY) === TEACHER_INVITE_HASH) {
+      return true;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const token = (params.get('access') || '').trim();
+    if (!token) return false;
+
+    const hashed = await sha256Hex(token);
+    if (hashed !== TEACHER_INVITE_HASH) return false;
+
+    // 인증 저장 후 주소창에서 ?access=... 제거 (전자칠판 공유 시 비밀키 노출 방지)
+    localStorage.setItem(INVITE_ACCESS_KEY, TEACHER_INVITE_HASH);
+    params.delete('access');
+    const cleanQuery = params.toString();
+    const cleanUrl = `${window.location.pathname}${cleanQuery ? `?${cleanQuery}` : ''}${window.location.hash}`;
+    window.history.replaceState({}, document.title, cleanUrl);
+    return true;
+  }
+
   // ---------- 부트스트랩 ----------
   async function init() {
     initTheme();
@@ -1136,6 +1164,13 @@
     if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
       const swPath = window.location.pathname.includes('/teacher') ? '../sw.js' : './sw.js';
       navigator.serviceWorker.register(swPath).catch(() => {});
+    }
+
+    // 전용 초대 링크 인증 확인 (미인증 시 로그인/대시보드 접근 차단)
+    const allowed = await verifyTeacherInviteAccess();
+    if (!allowed) {
+      showView('view-teacher-locked');
+      return;
     }
 
     const saved = loadSession();

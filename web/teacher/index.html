@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <title>인공지능 신호등 | 교사용</title>
   <link rel="icon" type="image/svg+xml" href="../icons/icon.svg">
   <link rel="manifest" href="../manifest.json">
@@ -90,9 +91,32 @@
 
     <main class="main-container">
       <!-- ================================================================
+           0. 전용 초대 링크 미인증 시 차단 안내 화면
+           ================================================================ -->
+      <section id="view-teacher-locked" class="role-selection-wrap hidden" style="max-width:480px;">
+        <div class="hero-badge">
+          <span>🔒</span>
+          <span>교사 전용 · 초대 링크 필요</span>
+        </div>
+        <div class="glass-card auth-card" style="margin:0 auto; max-width:100%; text-align:center; padding:36px 26px;">
+          <div style="font-size:3rem; margin-bottom:14px;">🔐</div>
+          <h1 style="margin:0 0 10px; font-size:1.38rem; font-weight:800; letter-spacing:-0.02em;">
+            허가된 초대 링크가 필요합니다
+          </h1>
+          <p style="margin:0 0 22px; font-size:0.9rem; color:var(--text-secondary); line-height:1.65;">
+            이 페이지는 <strong>전용 초대 링크를 공유받은 교사</strong>만 이용할 수 있습니다.<br>
+            담당 관리자에게 전달받은 전용 초대 링크로 접속해주세요.
+          </p>
+          <a href="../" class="btn btn-secondary" style="width:100%;">
+            ← 역할 선택 화면으로 돌아가기
+          </a>
+        </div>
+      </section>
+
+      <!-- ================================================================
            1. 교사 전용 시작 / 로그인 · 신규 등록 화면
            ================================================================ -->
-      <section id="view-teacher-auth" class="role-selection-wrap" style="max-width:480px;">
+      <section id="view-teacher-auth" class="role-selection-wrap hidden" style="max-width:480px;">
         <div class="hero-badge">
           <span>👩‍🏫</span>
           <span>Google Classroom 연동 · 교사용 실시간 제어판</span>
@@ -433,6 +457,6 @@
   <script src="../js/config.js"></script>
   <script src="../js/sync-engine.js"></script>
   <script src="../js/audio.js"></script>
-  <script src="../js/app.js?v=20261224-4"></script>
+  <script src="../js/app.js?v=20261224-5"></script>
 </body>
 </html>
