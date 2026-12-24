@@ -304,16 +304,27 @@ function stopAllStreams() {
   Object.keys(streamAborts).forEach(stopStreamForCode);
 }
 
+function normalizeSeatNumber(raw) {
+  const digits = String(raw || '').replace(/\D/g, '');
+  if (!digits) return '';
+  const seatStr = digits.length === 4 ? digits.slice(2) : digits;
+  const n = parseInt(seatStr, 10);
+  return Number.isFinite(n) && n >= 1 && n <= 99 ? String(n) : '';
+}
+
 async function sendStudentHeartbeat() {
   if (!firebaseUrl || !studentProfile || !studentProfile.classCodes?.length) return;
+  const seatNum = normalizeSeatNumber(studentProfile.studentNumber);
+  if (!seatNum) return;
+  const seatId = `seat_${seatNum}`;
+  // 개인정보 보호를 위해 이름 없이 출석 번호와 접속 시각만 전송
   const payload = {
-    studentNumber: studentProfile.studentNumber,
-    name: studentProfile.name,
+    studentNumber: seatNum,
     lastSeen: Date.now(),
     online: true
   };
   for (const code of studentProfile.classCodes) {
-    fetch(`${firebaseUrl}/classes/${code}/students/${studentProfile.studentId}.json`, {
+    fetch(`${firebaseUrl}/classes/${code}/students/${seatId}.json`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)

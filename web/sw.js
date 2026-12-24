@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ai-traffic-light-v17';
+const CACHE_NAME = 'ai-traffic-light-v18';
 const ASSETS = [
   './',
   './index.html',
@@ -12,7 +12,7 @@ const ASSETS = [
   './js/audio.js',
   './js/portal.js?v=20261222-2',
   './js/student.js?v=20261222-2',
-  './js/app.js?v=20261224-2',
+  './js/app.js?v=20261224-3',
   './manifest.json'
 ];
 

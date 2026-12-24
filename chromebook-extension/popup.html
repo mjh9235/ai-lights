@@ -31,21 +31,18 @@
       <span id="serverStatusText">실시간 서버 연결 확인 중...</span>
     </div>
 
-    <!-- 1. 학생 최초 등록 (학번 4자리, 이름) -->
+    <!-- 1. 학생 최초 등록 (개인정보 없이 번호만 입력) -->
     <section id="viewStudentRegister" class="section">
       <form id="studentRegisterForm" class="card">
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
           <span class="pill-green">학생 전용 · 최초 등록</span>
         </div>
-        <h2 style="margin:0 0 4px; font-size:16px;">학생 정보를 입력해주세요</h2>
+        <h2 style="margin:0 0 4px; font-size:16px;">번호를 입력해주세요</h2>
         <p style="margin:0 0 14px; font-size:12px; color:var(--text-sub); line-height:1.5;">
-          학번과 이름을 최초 1회만 등록하면 이후 로그인 없이 선생님의 수업 신호등이 자동으로 실행됩니다.
+          이름 등 개인정보 없이 번호만 최초 1회 등록하면 이후 로그인 없이 선생님의 수업 신호등이 자동으로 실행됩니다.
         </p>
-        <label class="card-label" for="studentNumberInput">학번 (4자리 숫자)</label>
-        <input id="studentNumberInput" class="input" type="text" inputmode="numeric" maxlength="4" placeholder="예: 2105" required>
-
-        <label class="card-label" for="studentNameInput" style="margin-top:10px;">이름</label>
-        <input id="studentNameInput" class="input" type="text" placeholder="예: 김민수" required>
+        <label class="card-label" for="studentNumberInput">출석 번호 (숫자 1~2자리)</label>
+        <input id="studentNumberInput" class="input" type="text" inputmode="numeric" maxlength="2" placeholder="예: 12" required>
 
         <div id="studentRegError" class="error-text"></div>
         <button class="btn btn-success" type="submit" style="width:100%; margin-top:8px;">등록 완료</button>
@@ -57,9 +54,9 @@
       <div class="card profile-card">
         <div>
           <span class="pill-green">자동 연동 활성</span>
-          <div id="studentProfileTitle" class="profile-name">2105 홍길동</div>
+          <div id="studentProfileTitle" class="profile-name">12번</div>
         </div>
-        <button id="resetStudentBtn" class="mini-link" type="button" title="학생 정보 재등록">정보 변경</button>
+        <button id="resetStudentBtn" class="mini-link" type="button" title="번호 재등록">번호 변경</button>
       </div>
 
       <div id="liveClassBanner" class="card live-banner hidden">

@@ -536,6 +536,8 @@
         isRunning: false,
         endTime: null
       }).catch(() => {});
+      // 개인정보 보호: 이전 수업의 접속 기록 자동 삭제
+      await SyncEngine.remove(`classes/${prevCode}/students`).catch(() => {});
     }
 
     if (state.teacherUnsub) {
@@ -639,6 +641,8 @@
         updatedAt: Date.now()
       }
     });
+    // 개인정보 보호: 수업 종료 시 서버에 남은 학생 접속 기록을 즉시 삭제
+    await SyncEngine.remove(`classes/${code}/students`).catch(() => {});
 
     closePresentationMode();
     state.activeClassCode = null;
@@ -718,8 +722,8 @@
     const studentsObj = cls.students || {};
     const now = Date.now();
     const activeStudents = Object.values(studentsObj)
-      .filter((s) => s && s.lastSeen && now - s.lastSeen < 65000)
-      .sort((a, b) => String(a.studentNumber).localeCompare(String(b.studentNumber)));
+      .filter((s) => s && s.lastSeen && now - s.lastSeen < 65000 && s.studentNumber)
+      .sort((a, b) => Number(a.studentNumber) - Number(b.studentNumber));
 
     $('connectedStudentCount').textContent = String(activeStudents.length);
     const rosterEl = $('studentRosterList');
@@ -727,7 +731,7 @@
       rosterEl.innerHTML = `<span style="font-size:0.82rem; color:var(--text-muted);">아직 접속한 학생이 없습니다. 학생 크롬북 앱에 수업코드 <strong>${escapeHtml(cls.code)}</strong> 등록을 안내해주세요.</span>`;
     } else {
       rosterEl.innerHTML = activeStudents
-        .map((s) => `<span class="student-chip"><span class="live-pulse"></span>${escapeHtml(s.studentNumber)} ${escapeHtml(s.name)}</span>`)
+        .map((s) => `<span class="student-chip"><span class="live-pulse"></span>${escapeHtml(String(s.studentNumber))}번</span>`)
         .join('');
     }
   }

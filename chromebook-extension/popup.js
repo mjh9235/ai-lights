@@ -59,13 +59,22 @@
     });
   }
 
+  function normalizeSeatNumber(raw) {
+    const digits = String(raw || '').replace(/\D/g, '');
+    if (!digits) return '';
+    // 구버전 4자리 학번(예: 2105)이 남아 있으면 뒤 2자리 번호(5)로 정리
+    const seatStr = digits.length === 4 ? digits.slice(2) : digits;
+    const n = parseInt(seatStr, 10);
+    return Number.isFinite(n) && n >= 1 && n <= 99 ? String(n) : '';
+  }
+
   function renderStudentHome() {
     if (!student) {
       showSection('viewStudentRegister');
       return;
     }
     showSection('viewStudentHome');
-    $('studentProfileTitle').textContent = `${student.studentNumber} ${student.name}`;
+    $('studentProfileTitle').textContent = `${student.studentNumber}번`;
 
     const banner = $('liveClassBanner');
     if (activeClass && activeClass.active) {
@@ -116,6 +125,22 @@
     ]);
 
     student = stored[STORAGE_KEYS.STUDENT] || null;
+    // 구버전 저장 데이터에 이름(개인정보)이 남아 있으면 즉시 제거하고 번호 전용으로 정리
+    if (student && (student.name || !String(student.studentId || '').startsWith('seat_'))) {
+      const seatNum = normalizeSeatNumber(student.studentNumber);
+      if (seatNum) {
+        student = {
+          role: 'student',
+          studentId: `seat_${seatNum}`,
+          studentNumber: seatNum,
+          classCodes: Array.isArray(student.classCodes) ? student.classCodes : []
+        };
+        await chrome.storage.local.set({ [STORAGE_KEYS.STUDENT]: student });
+      } else {
+        student = null;
+        await chrome.storage.local.remove(STORAGE_KEYS.STUDENT);
+      }
+    }
     theme = stored[STORAGE_KEYS.THEME] || 'light';
     firebaseUrl = normalizeUrl(EXT_DEFAULT_CONFIG.firebaseDatabaseURL);
 
@@ -147,25 +172,20 @@
 
   $('studentRegisterForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const num = $('studentNumberInput').value.trim();
-    const name = $('studentNameInput').value.trim();
+    const rawNum = $('studentNumberInput').value.trim();
     const errEl = $('studentRegError');
     errEl.textContent = '';
 
-    if (!/^\d{4}$/.test(num)) {
-      errEl.textContent = '학번은 4자리 숫자로 입력해주세요.';
-      return;
-    }
-    if (!name) {
-      errEl.textContent = '이름을 입력해주세요.';
+    const seatNum = normalizeSeatNumber(rawNum);
+    if (!seatNum) {
+      errEl.textContent = '번호는 1~99 사이의 숫자로 입력해주세요.';
       return;
     }
 
     student = {
       role: 'student',
-      studentId: `${num}_${encodeKey(name)}`,
-      studentNumber: num,
-      name,
+      studentId: `seat_${seatNum}`,
+      studentNumber: seatNum,
       classCodes: []
     };
     await chrome.storage.local.set({ [STORAGE_KEYS.STUDENT]: student });
@@ -173,12 +193,11 @@
   });
 
   $('resetStudentBtn').addEventListener('click', async () => {
-    if (!confirm('학생 정보를 변경하시겠습니까?')) return;
+    if (!confirm('등록된 번호를 변경하시겠습니까?')) return;
     student = null;
     await chrome.storage.local.remove(STORAGE_KEYS.STUDENT);
     showSection('viewStudentRegister');
     $('studentNumberInput').value = '';
-    $('studentNameInput').value = '';
   });
 
   $('openAddCodeModalBtn').addEventListener('click', () => {
