@@ -17,7 +17,7 @@
   <!-- Tone.js (신호등 & 타이머 차임벨) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
-  <link rel="stylesheet" href="../css/styles.css?v=20261222-10">
+  <link rel="stylesheet" href="../css/styles.css?v=20261224-1">
 </head>
 <body>
   <!-- Gemini 스타일 실버틱 물결 그라데이션 배경 -->
@@ -254,9 +254,10 @@
                     <button id="applyCustomTimeBtn" class="btn btn-secondary custom-apply-btn" type="button">적용</button>
                   </div>
 
-                  <!-- 시작 / 초기화 -->
+                  <!-- 시작 / +1분 연장 / 초기화 -->
                   <div class="timer-action-row">
                     <button id="timerStartBtn" class="btn btn-primary" type="button">시작</button>
+                    <button id="timerAddMinuteBtn" class="btn btn-secondary" type="button" title="남은 시간에 1분 추가">+1분</button>
                     <button id="timerResetBtn" class="btn btn-secondary" type="button">초기화</button>
                   </div>
                 </div>
@@ -381,6 +382,6 @@
   <script src="../js/config.js"></script>
   <script src="../js/sync-engine.js"></script>
   <script src="../js/audio.js"></script>
-  <script src="../js/app.js?v=20261222-6"></script>
+  <script src="../js/app.js?v=20261224-1"></script>
 </body>
 </html>

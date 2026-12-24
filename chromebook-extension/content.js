@@ -11,6 +11,7 @@
   window.__AI_TRAFFIC_EXT_INJECTED__ = true;
 
   const HOST_ID = 'ai-traffic-light-ext-host-root';
+  const WIDGET_PREFS_KEY = 'ext_widget_prefs_v1';
   const DEFAULT_LABELS = {
     red: 'AI 사용 금지 · 스스로 생각해요',
     yellow: '제한적 AI 활용 · 아이디어/피드백만',
@@ -36,8 +37,51 @@
   let domGuardObserver = null;
   let audioCtx = null;
 
-  // 드래그 상태
+  // 드래그 상태 및 위젯 표시 설정 (모든 탭에서 공유)
   let customPos = null; // { left, top }
+
+  function clampWidgetPos(pos, widget) {
+    if (!pos || typeof pos.left !== 'number' || typeof pos.top !== 'number') return null;
+    const width = (widget && widget.offsetWidth) || (isMinimized ? 130 : 158);
+    const height = (widget && widget.offsetHeight) || 64;
+    const maxLeft = Math.max(8, window.innerWidth - width - 8);
+    const maxTop = Math.max(8, window.innerHeight - height - 8);
+    return {
+      left: Math.max(8, Math.min(maxLeft, pos.left)),
+      top: Math.max(8, Math.min(maxTop, pos.top))
+    };
+  }
+
+  function saveWidgetPrefs() {
+    try {
+      chrome.storage.local.set({
+        [WIDGET_PREFS_KEY]: {
+          pos: customPos,
+          minimized: isMinimized
+        }
+      });
+    } catch (_) {}
+  }
+
+  function applyWidgetLayout(widget) {
+    if (!widget) return;
+    widget.classList.toggle('minimized', isMinimized);
+    const miniBtn = shadow && shadow.getElementById('toggleMiniBtn');
+    if (miniBtn) miniBtn.textContent = isMinimized ? '+' : '−';
+
+    if (customPos) {
+      const clamped = clampWidgetPos(customPos, widget);
+      if (clamped) {
+        widget.style.left = `${clamped.left}px`;
+        widget.style.top = `${clamped.top}px`;
+        widget.style.right = 'auto';
+        return;
+      }
+    }
+    widget.style.top = '16px';
+    widget.style.right = '16px';
+    widget.style.left = 'auto';
+  }
 
   // ---------- Web Audio API (CSP 안전 내장 효과음) ----------
   function playToneSequence(notes) {
@@ -427,24 +471,25 @@
     shadow.appendChild(wrapper);
     document.documentElement.appendChild(hostEl);
 
-    // 최소화/확장 버튼
+    // 최소화/확장 버튼 (모든 탭에 상태 저장)
     shadow.getElementById('toggleMiniBtn').addEventListener('click', (e) => {
       e.stopPropagation();
       isMinimized = !isMinimized;
-      const w = shadow.getElementById('widget');
-      w.classList.toggle('minimized', isMinimized);
-      e.target.textContent = isMinimized ? '+' : '−';
+      applyWidgetLayout(shadow.getElementById('widget'));
+      saveWidgetPrefs();
     });
 
-    // 드래그 이동 지원 (기본 위치는 우측 상단 고정)
+    // 드래그 이동 지원 (기본 위치는 우측 상단 고정, 이동 후 모든 탭에 위치 저장)
     const handle = shadow.getElementById('dragHandle');
     const widget = shadow.getElementById('widget');
     let dragging = false;
+    let movedDuringDrag = false;
     let startX = 0, startY = 0, origLeft = 0, origTop = 0;
 
     handle.addEventListener('mousedown', (e) => {
       if (e.target.id === 'toggleMiniBtn') return;
       dragging = true;
+      movedDuringDrag = false;
       const rect = widget.getBoundingClientRect();
       startX = e.clientX;
       startY = e.clientY;
@@ -458,13 +503,25 @@
       const left = Math.max(8, Math.min(window.innerWidth - widget.offsetWidth - 8, origLeft + (e.clientX - startX)));
       const top = Math.max(8, Math.min(window.innerHeight - widget.offsetHeight - 8, origTop + (e.clientY - startY)));
       customPos = { left, top };
+      movedDuringDrag = true;
       widget.style.left = `${left}px`;
       widget.style.top = `${top}px`;
       widget.style.right = 'auto';
     });
 
     window.addEventListener('mouseup', () => {
+      if (dragging && movedDuringDrag) {
+        saveWidgetPrefs();
+      }
       dragging = false;
+      movedDuringDrag = false;
+    });
+
+    // 브라우저 창 크기가 바뀔 때 위젯이 화면 밖으로 벗어나지 않도록 보정
+    window.addEventListener('resize', () => {
+      if (shadow && customPos) {
+        applyWidgetLayout(shadow.getElementById('widget'));
+      }
     });
 
     // DOM 삭제 방지 감시자 (학생이 DevTools로 호스트 노드를 제거해도 즉시 재생성)
@@ -536,16 +593,7 @@
     const lockOverlay = shadow.getElementById('lockOverlay');
     widget.classList.remove('hidden');
     widget.classList.toggle('dark', currentTheme === 'dark');
-
-    if (customPos) {
-      widget.style.left = `${customPos.left}px`;
-      widget.style.top = `${customPos.top}px`;
-      widget.style.right = 'auto';
-    } else {
-      widget.style.top = '16px';
-      widget.style.right = '16px';
-      widget.style.left = 'auto';
-    }
+    applyWidgetLayout(widget);
 
     const badgeText = `${activeClass.classRoom || ''} · ${activeClass.subject || ''}`.replace(/^\s*·\s*/, '');
     shadow.getElementById('classBadge').textContent = badgeText || 'AI 신호등';
@@ -609,6 +657,29 @@
       if (msg.theme) currentTheme = msg.theme;
       render();
       startTickLoop();
+    }
+  });
+
+  // 다른 탭에서 위젯 위치·접기 상태를 바꾸면 현재 탭에도 즉시 반영
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !changes[WIDGET_PREFS_KEY]) return;
+    const prefs = changes[WIDGET_PREFS_KEY].newValue || {};
+    customPos = prefs.pos || null;
+    isMinimized = Boolean(prefs.minimized);
+    if (shadow) {
+      applyWidgetLayout(shadow.getElementById('widget'));
+    }
+  });
+
+  // 저장된 위젯 위치·접기 상태 불러오기
+  chrome.storage.local.get([WIDGET_PREFS_KEY], (stored) => {
+    const prefs = stored && stored[WIDGET_PREFS_KEY];
+    if (prefs) {
+      customPos = prefs.pos || null;
+      isMinimized = Boolean(prefs.minimized);
+      if (shadow) {
+        applyWidgetLayout(shadow.getElementById('widget'));
+      }
     }
   });
 

@@ -284,6 +284,33 @@
 
     renderTeacherClassList();
     renderTeacherControlStage();
+
+    // 새로고침·재접속 시 서버에 '실행 중(active: true)'으로 남아 있는 수업이 있으면 자동 복원
+    await restoreActiveClassIfAny();
+  }
+
+  async function restoreActiveClassIfAny() {
+    const entries = Object.values(state.teacherData?.classCodes || {});
+    if (entries.length === 0) return;
+
+    const results = await Promise.all(
+      entries.map(async (item) => {
+        try {
+          const data = await SyncEngine.get(`classes/${item.code}`);
+          return data && data.active ? { item, data } : null;
+        } catch (_) {
+          return null;
+        }
+      })
+    );
+
+    const activeList = results
+      .filter(Boolean)
+      .sort((a, b) => (b.data.selectedAt || 0) - (a.data.selectedAt || 0));
+
+    if (activeList.length === 0) return;
+    const latest = activeList[0];
+    await selectAndStartClass(latest.item, { restore: true, existingData: latest.data });
   }
 
   // 학반 세자리 숫자(예: 201)에서 짧은 표기(예: 2학년 1반) 및 학년('2') 추출
@@ -495,8 +522,11 @@
     showToast(`수업코드 [${code}]가 삭제되었습니다.`);
   }
 
-  async function selectAndStartClass(item) {
-    await TrafficAudio.initAudio();
+  async function selectAndStartClass(item, options = {}) {
+    const isRestore = Boolean(options.restore);
+    if (!isRestore) {
+      await TrafficAudio.initAudio();
+    }
 
     if (state.activeClassCode && state.activeClassCode !== item.code) {
       const prevCode = state.activeClassCode;
@@ -519,29 +549,35 @@
 
     state.activeClassCode = item.code;
 
-    const existing = await SyncEngine.get(`classes/${item.code}`);
-    const initialLight = existing?.light || 'green';
-    const initialTimer = existing?.timer || {
-      durationSec: 0,
-      remainingSec: 0,
-      isRunning: false,
-      endTime: null,
-      isLocked: false,
-      updatedAt: Date.now()
-    };
+    if (isRestore && options.existingData) {
+      // 자동 복원 시에는 서버의 기존 신호등·타이머·잠금 상태를 덮어쓰지 않고 그대로 이어받음
+      state.activeClassData = options.existingData;
+      renderTeacherControlStage();
+    } else {
+      const existing = await SyncEngine.get(`classes/${item.code}`);
+      const initialLight = existing?.light || 'green';
+      const initialTimer = existing?.timer || {
+        durationSec: 0,
+        remainingSec: 0,
+        isRunning: false,
+        endTime: null,
+        isLocked: false,
+        updatedAt: Date.now()
+      };
 
-    await SyncEngine.patch(`classes/${item.code}`, {
-      code: item.code,
-      classRoom: item.classRoom,
-      subject: item.subject,
-      teacherName: state.session.name,
-      teacherId: state.session.teacherId,
-      active: true,
-      selectedAt: Date.now(),
-      light: initialLight,
-      lightLabels: LIGHT_LABELS,
-      timer: initialTimer
-    });
+      await SyncEngine.patch(`classes/${item.code}`, {
+        code: item.code,
+        classRoom: item.classRoom,
+        subject: item.subject,
+        teacherName: state.session.name,
+        teacherId: state.session.teacherId,
+        active: true,
+        selectedAt: Date.now(),
+        light: initialLight,
+        lightLabels: LIGHT_LABELS,
+        timer: initialTimer
+      });
+    }
 
     state.teacherUnsub = SyncEngine.subscribe(`classes/${item.code}`, (classData) => {
       if (!classData) return;
@@ -573,7 +609,11 @@
     }, 250);
 
     renderTeacherClassList();
-    showToast(`[${formatClassRoom(item.classRoom)} · ${item.subject}] 학생 크롬북에 신호등이 고정되었습니다!`);
+    showToast(
+      isRestore
+        ? `[${formatClassRoom(item.classRoom)} · ${item.subject}] 실행 중이던 수업을 자동으로 복원했습니다.`
+        : `[${formatClassRoom(item.classRoom)} · ${item.subject}] 학생 크롬북에 신호등이 고정되었습니다!`
+    );
   }
 
   async function stopActiveClassSession() {
@@ -759,6 +799,55 @@
     }
   }
 
+  async function addOneMinuteToTimer() {
+    if (!state.activeClassCode || !state.activeClassData) return;
+    await TrafficAudio.initAudio();
+    const timer = state.activeClassData.timer || {};
+    const rem = computeRemainingSec(timer);
+    const nextRem = rem + 60;
+    const nextDuration = Math.max(timer.durationSec || 0, nextRem);
+
+    if (timer.isLocked) {
+      // 잠금 상태에서 +1분을 누르면 잠금을 해제하고 1분 연장 카운트다운 즉시 시작
+      await SyncEngine.set(`classes/${state.activeClassCode}/timer`, {
+        ...timer,
+        durationSec: nextDuration,
+        remainingSec: nextRem,
+        isRunning: true,
+        endTime: Date.now() + nextRem * 1000,
+        isLocked: false,
+        lockedAt: null,
+        updatedAt: Date.now()
+      });
+      $('teacherTimeUpModal').classList.add('hidden');
+      showToast('타이머를 1분 연장하고 학생 화면 잠금을 해제했습니다.');
+      return;
+    }
+
+    if (timer.isRunning) {
+      await SyncEngine.set(`classes/${state.activeClassCode}/timer`, {
+        ...timer,
+        durationSec: nextDuration,
+        remainingSec: nextRem,
+        isRunning: true,
+        endTime: Date.now() + nextRem * 1000,
+        isLocked: false,
+        updatedAt: Date.now()
+      });
+    } else {
+      await SyncEngine.set(`classes/${state.activeClassCode}/timer`, {
+        ...timer,
+        durationSec: nextDuration,
+        remainingSec: nextRem,
+        isRunning: false,
+        endTime: null,
+        isLocked: false,
+        updatedAt: Date.now()
+      });
+    }
+    showToast('타이머에 1분을 추가했습니다.');
+  }
+
   async function resetTeacherTimer() {
     if (!state.activeClassCode || !state.activeClassData) return;
     await TrafficAudio.initAudio();
@@ -804,8 +893,14 @@
     state.activeClassData = null;
   }
 
-  function handleLogout() {
-    if (!confirm('로그아웃하고 로그인 화면으로 돌아갈까요?')) return;
+  async function handleLogout() {
+    const msg = state.activeClassCode
+      ? '현재 실행 중인 수업을 종료하고 로그아웃할까요?'
+      : '로그아웃하고 로그인 화면으로 돌아갈까요?';
+    if (!confirm(msg)) return;
+    if (state.activeClassCode) {
+      await stopActiveClassSession();
+    }
     cleanupTeacherMode();
     saveSession(null);
     showView('view-teacher-auth');
@@ -873,7 +968,16 @@
     });
 
     $('timerStartBtn').addEventListener('click', toggleTeacherTimer);
+    $('timerAddMinuteBtn').addEventListener('click', addOneMinuteToTimer);
     $('timerResetBtn').addEventListener('click', resetTeacherTimer);
+
+    // 수업 실행 중 실수로 브라우저 탭을 닫거나 새로고침할 때 확인 경고 표시
+    window.addEventListener('beforeunload', (e) => {
+      if (state.activeClassCode) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
 
     $('manualLockToggleBtn').addEventListener('click', () => {
       const isLocked = Boolean(state.activeClassData?.timer?.isLocked);
