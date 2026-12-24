@@ -640,6 +640,7 @@
       }
     });
 
+    closePresentationMode();
     state.activeClassCode = null;
     state.activeClassData = null;
     renderTeacherClassList();
@@ -662,11 +663,27 @@
     ['red', 'yellow', 'green'].forEach((c) => {
       const el = $(`teacher${c[0].toUpperCase() + c.slice(1)}Light`);
       el.classList.toggle('active', light === c);
+      const presentEl = $(`present${c[0].toUpperCase() + c.slice(1)}Light`);
+      if (presentEl) presentEl.classList.toggle('active', light === c);
     });
 
+    const bannerText = light ? LIGHT_LABELS[light] : '신호등을 클릭해 단계를 선택하세요';
     const banner = $('teacherLightBanner');
     banner.className = `light-status-banner ${light}`;
-    banner.textContent = light ? LIGHT_LABELS[light] : '신호등을 클릭해 단계를 선택하세요';
+    banner.textContent = bannerText;
+
+    // 전자칠판 크게 보기 모드 동기화
+    const presentBadge = $('presentClassBadge');
+    if (presentBadge) presentBadge.textContent = formatClassRoom(cls.classRoom);
+    const presentSubject = $('presentSubject');
+    if (presentSubject) presentSubject.textContent = cls.subject;
+    const presentCode = $('presentCodeText');
+    if (presentCode) presentCode.textContent = cls.code;
+    const presentBanner = $('presentLightBanner');
+    if (presentBanner) {
+      presentBanner.className = `light-status-banner presentation-light-banner ${light}`;
+      presentBanner.textContent = bannerText;
+    }
 
     const rem = computeRemainingSec(cls.timer);
     updateTeacherTimerUI(rem, cls.timer || {});
@@ -681,12 +698,21 @@
       : '타이머가 종료되면 학생 크롬북이 전체화면으로 잠깁니다.';
 
     const lockBtn = $('manualLockToggleBtn');
+    const presentLockBtn = $('presentLockToggleBtn');
     if (isLocked) {
       lockBtn.textContent = '🔓 잠금 해제';
       lockBtn.className = 'btn btn-success';
+      if (presentLockBtn) {
+        presentLockBtn.textContent = '🔓 잠금 해제';
+        presentLockBtn.className = 'btn btn-success';
+      }
     } else {
       lockBtn.textContent = '🔒 즉시 잠금';
       lockBtn.className = 'btn btn-danger';
+      if (presentLockBtn) {
+        presentLockBtn.textContent = '🔒 즉시 잠금';
+        presentLockBtn.className = 'btn btn-danger';
+      }
     }
 
     const studentsObj = cls.students || {};
@@ -707,33 +733,87 @@
   }
 
   function updateTeacherTimerUI(remSec, timer) {
+    const isUrgent = Boolean(timer.isRunning && remSec > 0 && remSec <= 10);
+    const isWarning = Boolean(timer.isRunning && remSec > 10 && remSec <= 30);
+    const formatted = formatSeconds(remSec);
+
     const disp = $('teacherTimerDisplay');
-    disp.textContent = formatSeconds(remSec);
-    disp.classList.toggle('urgent', timer.isRunning && remSec > 0 && remSec <= 10);
+    disp.textContent = formatted;
+    disp.classList.toggle('urgent', isUrgent);
+
+    const presentDisp = $('presentTimerDisplay');
+    if (presentDisp) {
+      presentDisp.textContent = formatted;
+      presentDisp.classList.toggle('urgent', isUrgent);
+    }
+
+    // 남은 시간 진행률 바 계산 및 색상 반영
+    const dur = Math.max(0, Number(timer.durationSec || 0));
+    const pct = dur > 0 ? Math.max(0, Math.min(100, (remSec / dur) * 100)) : 0;
+    [$('teacherTimerProgress'), $('presentTimerProgress')].forEach((bar) => {
+      if (!bar) return;
+      bar.style.width = `${timer.isLocked ? 0 : pct}%`;
+      bar.classList.toggle('urgent', Boolean(timer.isLocked || isUrgent));
+      bar.classList.toggle('warning', Boolean(!timer.isLocked && isWarning));
+    });
 
     const startBtn = $('timerStartBtn');
+    const presentStartBtn = $('presentTimerStartBtn');
     const badge = $('timerStateBadge');
+    const presentBadge = $('presentTimerBadge');
+
+    let badgeText = remSec > 0 ? '준비 완료' : '대기 중';
+    let badgeColor = 'var(--text-muted)';
+    let btnText = '시작';
+    let btnClass = 'btn btn-primary';
 
     if (timer.isLocked) {
-      badge.textContent = '⏰ 시간 종료 (잠금됨)';
-      badge.style.color = '#ea4335';
-      startBtn.textContent = '시작';
-      startBtn.className = 'btn btn-primary';
+      badgeText = '⏰ 시간 종료 (잠금됨)';
+      badgeColor = '#ea4335';
     } else if (timer.isRunning) {
-      badge.textContent = '▶ 진행 중';
-      badge.style.color = '#34a853';
-      startBtn.textContent = '일시정지';
-      startBtn.className = 'btn btn-danger';
-    } else if (remSec > 0 && timer.durationSec > 0 && remSec < timer.durationSec) {
-      badge.textContent = '⏸ 일시정지됨';
-      badge.style.color = '#fbbc04';
-      startBtn.textContent = '계속';
-      startBtn.className = 'btn btn-primary';
-    } else {
-      badge.textContent = remSec > 0 ? '준비 완료' : '대기 중';
-      badge.style.color = 'var(--text-muted)';
-      startBtn.textContent = '시작';
-      startBtn.className = 'btn btn-primary';
+      badgeText = '▶ 진행 중';
+      badgeColor = '#34a853';
+      btnText = '일시정지';
+      btnClass = 'btn btn-danger';
+    } else if (remSec > 0 && dur > 0 && remSec < dur) {
+      badgeText = '⏸ 일시정지됨';
+      badgeColor = '#fbbc04';
+      btnText = '계속';
+    }
+
+    badge.textContent = badgeText;
+    badge.style.color = badgeColor;
+    startBtn.textContent = btnText;
+    startBtn.className = btnClass;
+
+    if (presentBadge) {
+      presentBadge.textContent = badgeText;
+      presentBadge.style.color = badgeColor;
+    }
+    if (presentStartBtn) {
+      presentStartBtn.textContent = btnText;
+      presentStartBtn.className = btnClass;
+    }
+  }
+
+  // ---------- 전자칠판용 전체화면(크게 보기) 모드 ----------
+  function openPresentationMode() {
+    if (!state.activeClassCode) return;
+    const overlay = $('presentationOverlay');
+    if (!overlay) return;
+    overlay.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  }
+
+  function closePresentationMode() {
+    const overlay = $('presentationOverlay');
+    if (overlay) overlay.classList.add('hidden');
+    document.body.style.overflow = '';
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
     }
   }
 
@@ -942,15 +1022,29 @@
     $('teacherAddClassForm').addEventListener('submit', handleTeacherAddClass);
 
     $('stopClassSessionBtn').addEventListener('click', stopActiveClassSession);
+    $('presentationModeBtn').addEventListener('click', openPresentationMode);
+    $('exitPresentationBtn').addEventListener('click', closePresentationMode);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const overlay = $('presentationOverlay');
+        if (overlay && !overlay.classList.contains('hidden')) {
+          closePresentationMode();
+        }
+      }
+    });
 
     ['red', 'yellow', 'green'].forEach((color) => {
-      const el = $(`teacher${color[0].toUpperCase() + color.slice(1)}Light`);
-      el.addEventListener('click', () => handleTeacherChangeLight(color));
-      el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleTeacherChangeLight(color);
-        }
+      const cap = color[0].toUpperCase() + color.slice(1);
+      [$(`teacher${cap}Light`), $(`present${cap}Light`)].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('click', () => handleTeacherChangeLight(color));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleTeacherChangeLight(color);
+          }
+        });
       });
     });
 
@@ -971,6 +1065,14 @@
     $('timerAddMinuteBtn').addEventListener('click', addOneMinuteToTimer);
     $('timerResetBtn').addEventListener('click', resetTeacherTimer);
 
+    $('presentTimerStartBtn').addEventListener('click', toggleTeacherTimer);
+    $('presentTimerAddMinBtn').addEventListener('click', addOneMinuteToTimer);
+    $('presentTimerResetBtn').addEventListener('click', resetTeacherTimer);
+    $('presentLockToggleBtn').addEventListener('click', () => {
+      const isLocked = Boolean(state.activeClassData?.timer?.isLocked);
+      setStudentLockState(!isLocked);
+    });
+
     // 수업 실행 중 실수로 브라우저 탭을 닫거나 새로고침할 때 확인 경고 표시
     window.addEventListener('beforeunload', (e) => {
       if (state.activeClassCode) {
@@ -985,6 +1087,7 @@
     });
 
     $('modalUnlockStudentsBtn').addEventListener('click', () => setStudentLockState(false));
+    $('modalAddMinuteBtn').addEventListener('click', addOneMinuteToTimer);
     $('modalKeepLockedBtn').addEventListener('click', () => $('teacherTimeUpModal').classList.add('hidden'));
 
     // Firebase 연결 설정 모달

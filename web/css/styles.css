@@ -1029,8 +1029,9 @@ body {
   flex-shrink: 0;
 }
 
-.stop-session-btn {
-  padding: 8px 15px;
+.stop-session-btn,
+.presentation-trigger-btn {
+  padding: 8px 14px;
   font-size: 0.84rem;
   white-space: nowrap;
 }
@@ -1245,6 +1246,31 @@ body {
 .timer-display.urgent {
   color: #ea4335;
   animation: urgentBlink 1s ease-in-out infinite;
+}
+
+/* 타이머 남은 시간 진행률 바 */
+.timer-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.24);
+  overflow: hidden;
+}
+
+.timer-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #1a73e8 0%, #34a853 100%);
+  transition: width 0.25s linear, background 0.25s ease;
+}
+
+.timer-progress-fill.warning {
+  background: linear-gradient(90deg, #f59e0b 0%, #fbbc04 100%);
+}
+
+.timer-progress-fill.urgent {
+  background: linear-gradient(90deg, #dc2626 0%, #ea4335 100%);
 }
 
 @keyframes urgentBlink {
@@ -1642,6 +1668,161 @@ body {
 @keyframes toastIn {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   전자칠판용 전체화면(크게 보기) 발표 모드
+   ========================================================================== */
+.presentation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: clamp(16px, 2.5vw, 32px) clamp(20px, 4vw, 48px);
+  overflow-y: auto;
+}
+
+.presentation-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.presentation-class-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.presentation-subject {
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.presentation-code-wrap {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.presentation-exit-btn {
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.presentation-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+.presentation-traffic-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.presentation-traffic-body {
+  padding: 24px 26px;
+  border-radius: 44px;
+  gap: 22px;
+}
+
+.presentation-traffic-body .light {
+  width: clamp(92px, 11vw, 128px);
+  height: clamp(92px, 11vw, 128px);
+}
+
+.presentation-light-banner {
+  width: 100%;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  padding: 14px 18px;
+  text-align: center;
+}
+
+.presentation-timer-col {
+  width: 100%;
+}
+
+.presentation-timer-card {
+  padding: clamp(24px, 3.5vw, 44px);
+  border-radius: 32px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.4vw, 26px);
+}
+
+.presentation-timer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.presentation-timer-title {
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 800;
+}
+
+.presentation-timer-display {
+  font-size: clamp(4.2rem, 11vw, 7.6rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  line-height: 1.05;
+}
+
+.presentation-timer-display.urgent {
+  color: #ea4335;
+  animation: urgentBlink 1s ease-in-out infinite;
+}
+
+.presentation-progress-track {
+  height: 12px;
+}
+
+.presentation-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.presentation-controls .btn {
+  padding: 13px 10px;
+  font-size: clamp(0.88rem, 1.3vw, 1rem);
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .presentation-body {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .presentation-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .hidden {
