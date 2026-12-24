@@ -1,20 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#e2e8f0"/>
-      <stop offset="100%" stop-color="#f8fafc"/>
-    </linearGradient>
     <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#334155"/>
       <stop offset="100%" stop-color="#0f172a"/>
     </linearGradient>
   </defs>
-  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg)" stroke="#cbd5e1" stroke-width="3"/>
-  <rect x="36" y="14" width="56" height="100" rx="28" fill="url(#body)" stroke="#475569" stroke-width="2.5"/>
-  <circle cx="64" cy="36" r="13" fill="#EA4335"/>
-  <ellipse cx="60" cy="31" rx="4.5" ry="2.8" fill="#fff" opacity="0.55" transform="rotate(-18 60 31)"/>
-  <circle cx="64" cy="64" r="13" fill="#FBBC04"/>
-  <ellipse cx="60" cy="59" rx="4.5" ry="2.8" fill="#fff" opacity="0.55" transform="rotate(-18 60 59)"/>
-  <circle cx="64" cy="92" r="13" fill="#34A853"/>
-  <ellipse cx="60" cy="87" rx="4.5" ry="2.8" fill="#fff" opacity="0.55" transform="rotate(-18 60 87)"/>
+  <rect x="28" y="3" width="72" height="122" rx="36" fill="url(#body)" stroke="#475569" stroke-width="3"/>
+  <circle cx="64" cy="28" r="16.5" fill="#EA4335"/>
+  <ellipse cx="59" cy="22" rx="5.5" ry="3.2" fill="#fff" opacity="0.58" transform="rotate(-18 59 22)"/>
+  <circle cx="64" cy="64" r="16.5" fill="#FBBC04"/>
+  <ellipse cx="59" cy="58" rx="5.5" ry="3.2" fill="#fff" opacity="0.58" transform="rotate(-18 59 58)"/>
+  <circle cx="64" cy="100" r="16.5" fill="#34A853"/>
+  <ellipse cx="59" cy="94" rx="5.5" ry="3.2" fill="#fff" opacity="0.58" transform="rotate(-18 59 94)"/>
 </svg>

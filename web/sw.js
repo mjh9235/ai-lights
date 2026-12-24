@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ai-traffic-light-v20';
+const CACHE_NAME = 'ai-traffic-light-v21';
 const ASSETS = [
   './',
   './index.html',
