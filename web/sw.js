@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ai-traffic-light-v22';
+const CACHE_NAME = 'ai-traffic-light-v23';
 const ASSETS = [
   './',
   './index.html',
@@ -6,12 +6,12 @@ const ASSETS = [
   './teacher/index.html',
   './student/',
   './student/index.html',
-  './css/styles.css?v=20261225-1',
+  './css/styles.css?v=20261225-2',
   './js/config.js',
   './js/sync-engine.js',
   './js/audio.js',
   './js/portal.js?v=20261225-1',
-  './js/student.js?v=20261225-1',
+  './js/student.js?v=20261225-2',
   './js/app.js?v=20261225-1',
   './manifest.json'
 ];

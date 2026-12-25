@@ -2121,6 +2121,88 @@ body {
   text-decoration: none;
 }
 
+/* 학생용 신호등 3색 기준 안내 카드 */
+.student-legend-card {
+  margin-top: 18px;
+  padding: 22px 24px;
+}
+
+.student-legend-title {
+  margin: 0 0 14px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.student-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: 16px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-color);
+}
+
+.legend-item strong {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.legend-item p {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.legend-dot.red {
+  background: #ea4335;
+  box-shadow: 0 0 10px rgba(234, 67, 53, 0.45);
+}
+
+.legend-dot.yellow {
+  background: #fbbc04;
+  box-shadow: 0 0 10px rgba(251, 188, 4, 0.45);
+}
+
+.legend-dot.green {
+  background: #34a853;
+  box-shadow: 0 0 10px rgba(52, 168, 83, 0.45);
+}
+
+.student-legend-note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 720px) {
+  .student-legend-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 640px) {
   .install-step-card {
     padding: 16px;

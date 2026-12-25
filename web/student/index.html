@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>인공지능 신호등 | 학생용 설치 안내</title>
+  <title>인공지능 신호등 | 학생용 사용 방법</title>
   <link rel="icon" type="image/svg+xml" href="../icons/icon.svg?v=20261225-1">
   <link rel="manifest" href="../manifest.json">
   <meta name="theme-color" content="#1a73e8">
@@ -15,7 +15,7 @@
   <link href="https://fonts.cdnfonts.com/css/google-sans" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../css/styles.css?v=20261225-1">
+  <link rel="stylesheet" href="../css/styles.css?v=20261225-2">
 </head>
 <body>
   <!-- Gemini 스타일 실버틱 물결 그라데이션 배경 -->
@@ -66,49 +66,20 @@
 
     <main class="main-container">
       <!-- ================================================================
-           1. 기본 대기 화면 (모달을 닫았을 때 보이는 화면)
+           학생용 크롬북 확장 프로그램 사용 방법 안내
            ================================================================ -->
-      <section id="studentLandingView" class="role-selection-wrap">
-        <div class="hero-badge">
-          <span>🧑‍🎓</span>
-          <span>크롬북 전용 · 학생용 확장 프로그램</span>
-        </div>
-
-        <h1 class="hero-title" style="font-size:clamp(1.8rem, 4vw, 2.4rem);">
-          <span class="gemini-text">인공지능 신호등 설치</span>
-        </h1>
-
-        <p class="hero-subtitle" style="margin-bottom:28px;">
-          수업 중 화면 우측 상단에 신호등을 띄워주는 학생용 앱입니다.<br>
-          아래 버튼을 눌러 파일을 내려받고 안내에 따라 설치해주세요.
-        </p>
-
-        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
-          <button id="openInstallModalBtn" class="btn btn-success" type="button" style="padding:13px 26px;">
-            ⬇️ 다운로드 창 다시 열기
-          </button>
-          <button id="jumpToGuideBtn" class="btn btn-secondary" type="button" style="padding:13px 22px;">
-            설치 후 실행 방법 보기 →
-          </button>
-        </div>
-
-        <div style="margin-top:24px;">
-          <a href="../" class="download-pill-btn">← 역할 선택 화면으로 돌아가기</a>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           2. 파일 설치 클릭 후 전환되는 "설치 후 실행 방법" 안내 화면
-           ================================================================ -->
-      <section id="studentGuideView" class="student-guide-wrap hidden">
+      <section class="student-guide-wrap">
         <div class="guide-header-box">
           <div class="hero-badge" style="margin-bottom:12px;">
-            <span>✅</span>
-            <span id="guideStatusBadge">다운로드가 시작되었습니다!</span>
+            <span>🧑‍🎓</span>
+            <span>크롬북 학생용 · 확장 프로그램 사용 안내</span>
           </div>
-          <h1 class="guide-title">설치 후 실행 방법</h1>
+          <h1 class="guide-title">
+            <span class="gemini-text">인공지능 신호등</span> 사용 방법
+          </h1>
           <p class="guide-subtitle">
-            아래 5단계만 차례대로 따라 하면 1분 안에 크롬북에 설치되고 바로 사용할 수 있어요.
+            학교 크롬북에 자동 설치된 확장 프로그램을 아래 순서대로 설정하면<br>
+            수업 중 모든 탭에서 선생님의 인공지능 신호등을 바로 확인할 수 있어요.
           </p>
         </div>
 
@@ -116,10 +87,10 @@
           <li class="install-step-card glass-card">
             <div class="install-step-num">1</div>
             <div class="install-step-content">
-              <h3>다운로드한 ZIP 파일 압축 풀기</h3>
+              <h3>크롬 툴바에 확장 프로그램 고정하기</h3>
               <p>
-                크롬북 하단의 <strong>파일(Files)</strong> 앱을 열고 <strong>다운로드</strong> 폴더로 이동하세요.<br>
-                <code>ai-traffic-light-chromebook.zip</code> 파일을 더블클릭하거나 우클릭 → <strong>모두 압축 풀기</strong>를 눌러 폴더를 열어줍니다.
+                크롬 브라우저 오른쪽 위의 <strong>퍼즐 아이콘(🧩)</strong>을 클릭하세요.<br>
+                목록에서 <strong>인공지능 신호등 (학생용)</strong> 옆의 <strong>핀 아이콘(📌)</strong>을 누르면 툴바에 항상 표시됩니다.
               </p>
             </div>
           </li>
@@ -127,25 +98,21 @@
           <li class="install-step-card glass-card">
             <div class="install-step-num">2</div>
             <div class="install-step-content">
-              <h3>크롬 확장 프로그램 관리 화면 열기</h3>
+              <h3>최초 1회 출석 번호 등록하기</h3>
               <p>
-                크롬 브라우저에서 <strong>새 탭</strong>을 열고, 아래 주소를 복사해 주소창에 붙여넣은 뒤 <strong>Enter</strong>를 누르세요.
+                툴바에 고정된 <strong>신호등 아이콘</strong>을 클릭하고, 본인의 <strong>출석 번호(예: 12)</strong>를 입력한 뒤 <strong>등록 완료</strong>를 누르세요.<br>
+                이름 등 개인정보는 입력하지 않으며, 한 번만 등록하면 다음부터 자동으로 실행됩니다.
               </p>
-              <div class="copy-url-row">
-                <code class="copy-url-code" id="extensionsUrlText">chrome://extensions</code>
-                <button id="copyExtensionsUrlBtn" class="btn btn-primary copy-url-btn" type="button">
-                  주소 복사
-                </button>
-              </div>
             </div>
           </li>
 
           <li class="install-step-card glass-card">
             <div class="install-step-num">3</div>
             <div class="install-step-content">
-              <h3>우측 상단 「개발자 모드」 켜기</h3>
+              <h3>클래스룸 수업코드 추가하기</h3>
               <p>
-                방금 열린 확장 프로그램 화면의 <strong>오른쪽 위</strong>에 있는 <strong>「개발자 모드」</strong> 스위치를 클릭해 <strong>ON(파란색)</strong>으로 바꿔주세요.
+                오른쪽 위의 <strong>＋ 수업코드</strong> 버튼을 누르고 선생님이 안내한 <strong>Google 클래스룸 수업코드</strong>를 입력하세요.<br>
+                여러 과목의 수업코드를 미리 등록해 두면 해당 수업이 시작될 때 자동으로 연결됩니다.
               </p>
             </div>
           </li>
@@ -153,45 +120,54 @@
           <li class="install-step-card glass-card">
             <div class="install-step-num">4</div>
             <div class="install-step-content">
-              <h3>압축을 푼 폴더 불러오기</h3>
+              <h3>수업 중 신호등 확인 &amp; 위젯 이동하기</h3>
               <p>
-                화면 왼쪽 위에 새로 나타난 <strong>「압축해제된 확장 프로그램을 로드합니다」</strong> 버튼을 누르고,<br>
-                1단계에서 압축을 풀어둔 <strong>인공지능 신호등 폴더</strong>를 선택해 <strong>열기</strong>를 누르세요.
-              </p>
-            </div>
-          </li>
-
-          <li class="install-step-card glass-card">
-            <div class="install-step-num">5</div>
-            <div class="install-step-content">
-              <h3>툴바에 고정하고 수업코드 등록하기</h3>
-              <p>
-                크롬 오른쪽 위의 <strong>퍼즐 아이콘(🧩)</strong>을 눌러 <strong>인공지능 신호등</strong> 옆 <strong>핀(📌)</strong>을 고정하세요.<br>
-                아이콘을 클릭해 <strong>출석 번호 · 선생님이 알려준 수업코드</strong>를 입력하면 바로 연결됩니다!
+                선생님이 수업을 시작하면 열려 있는 모든 탭 우측 상단에 <strong>인공지능 신호등</strong>이 자동으로 나타납니다.<br>
+                화면이 가려질 때는 위젯 상단을 <strong>드래그해 위치를 옮기거나</strong> <code>−</code> 버튼으로 작게 접어 둘 수 있습니다.
               </p>
             </div>
           </li>
         </ol>
 
+        <!-- 신호등 3단계 의미 및 타이머 잠금 안내 -->
+        <div class="glass-card student-legend-card">
+          <h2 class="student-legend-title">🚦 신호등 색상별 AI 사용 기준</h2>
+          <div class="student-legend-grid">
+            <div class="legend-item red">
+              <span class="legend-dot red" aria-hidden="true"></span>
+              <div>
+                <strong>빨간불 · AI 사용 금지</strong>
+                <p>인공지능을 사용하지 않고 스스로 생각하며 활동해요.</p>
+              </div>
+            </div>
+            <div class="legend-item yellow">
+              <span class="legend-dot yellow" aria-hidden="true"></span>
+              <div>
+                <strong>노란불 · 제한적 AI 활용</strong>
+                <p>아이디어 탐색이나 피드백 등 선생님이 허용한 범위만 활용해요.</p>
+              </div>
+            </div>
+            <div class="legend-item green">
+              <span class="legend-dot green" aria-hidden="true"></span>
+              <div>
+                <strong>초록불 · 자유로운 AI 활용</strong>
+                <p>인공지능을 자유롭고 창의적으로 활용해 탐구해요.</p>
+              </div>
+            </div>
+          </div>
+          <p class="student-legend-note">
+            ⏰ <strong>수업 타이머가 종료되면</strong> 알림음과 함께 화면이 전체화면으로 잠기며, 선생님이 잠금을 해제하면 자동으로 다시 열립니다.
+          </p>
+        </div>
+
         <div class="guide-tip-box">
-          <strong>💡 도움이 필요한가요?</strong>
-          <span>압축 푼 폴더 안에 <code>manifest.json</code> 파일이 보이는 폴더를 선택해야 정상적으로 등록됩니다.</span>
+          <strong>💡 확장 프로그램 아이콘이 보이지 않나요?</strong>
+          <span>학교 Google 계정으로 크롬북에 로그인되어 있는지 확인한 뒤, 크롬을 다시 실행하면 자동으로 설치됩니다.</span>
         </div>
 
         <div class="guide-actions">
-          <a
-            href="../downloads/ai-traffic-light-chromebook.zip"
-            download="ai-traffic-light-chromebook.zip"
-            class="btn btn-success"
-            id="redownloadZipBtn"
-          >
-            ⬇️ 파일 다시 다운로드
-          </a>
-          <button id="reopenModalFromGuideBtn" class="btn btn-secondary" type="button">
-            다운로드 창 열기
-          </button>
           <a href="../" class="btn btn-secondary">
-            처음 화면으로
+            ← 역할 선택 화면으로 돌아가기
           </a>
         </div>
       </section>
@@ -203,52 +179,9 @@
     </footer>
   </div>
 
-  <!-- ================================================================
-       학생용 프로그램 다운로드 모달 팝업 (페이지 진입 시 자동 표시)
-       ================================================================ -->
-  <div id="studentDownloadModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="studentDownloadModalTitle">
-    <div class="modal-card student-modal-card">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
-        <span class="class-badge student-badge">학생용 프로그램 다운로드</span>
-        <button id="closeStudentDownloadModal" class="delete-class-btn" type="button" aria-label="닫기">✕</button>
-      </div>
-
-      <div class="student-modal-icon" aria-hidden="true">🚦</div>
-
-      <h2 id="studentDownloadModalTitle" style="margin:0 0 8px; font-size:1.35rem; font-weight:800; letter-spacing:-0.02em;">
-        인공지능 신호등 (학생용)
-      </h2>
-
-      <p style="margin:0 0 18px; font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">
-        크롬북에 설치하면 수업 중 선생님이 설정한 신호등이<br>
-        화면 우측 상단에 자동으로 표시됩니다.
-      </p>
-
-      <div class="student-file-meta">
-        <span>📦 <strong>ai-traffic-light-chromebook.zip</strong></span>
-        <span class="file-meta-tag">Chrome 확장 앱</span>
-      </div>
-
-      <div style="display:flex; flex-direction:column; gap:10px; margin-top:18px;">
-        <a
-          href="../downloads/ai-traffic-light-chromebook.zip"
-          download="ai-traffic-light-chromebook.zip"
-          id="startInstallBtn"
-          class="btn btn-success"
-          style="width:100%; padding:14px; font-size:0.98rem; text-decoration:none;"
-        >
-          ⬇️ 파일 설치하기 (ZIP 다운로드)
-        </a>
-        <button id="modalSkipToGuideBtn" class="btn btn-secondary" type="button" style="width:100%;">
-          이미 받았어요 · 실행 방법 바로 보기
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- 토스트 알림 컨테이너 -->
   <div id="toastContainer" class="toast-container"></div>
 
-  <script src="../js/student.js?v=20261225-1"></script>
+  <script src="../js/student.js?v=20261225-2"></script>
 </body>
 </html>
