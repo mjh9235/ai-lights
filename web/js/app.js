@@ -84,7 +84,8 @@
     document.documentElement.setAttribute('data-theme', t);
     localStorage.setItem(THEME_KEY, t);
 
-    // SVG 아이콘은 CSS [data-theme="dark"] 규칙으로 자동 전환되므로 접근성 안내 문구만 업데이트
+    const icon = $('themeToggleIcon');
+    if (icon) icon.textContent = t === 'dark' ? '☀️' : '🌙';
     const toggleBtn = $('themeToggleBtn');
     if (toggleBtn) {
       const nextLabel = t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환';

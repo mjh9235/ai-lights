@@ -22,7 +22,8 @@
 
   /* Gemini Silver Light Surface */
   --bg-base: #eef2f7;
-  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-glass: rgba(238, 240, 244, 0.82);
+  --header-border: rgba(0, 0, 0, 0.08);
   --surface-card: rgba(255, 255, 255, 0.88);
   --surface-elevated: #ffffff;
   --surface-subtle: rgba(241, 245, 249, 0.85);
@@ -59,7 +60,8 @@
 
   /* Gemini Silver-Obsidian Dark Surface */
   --bg-base: #0d1117;
-  --surface-glass: rgba(22, 27, 36, 0.76);
+  --surface-glass: rgba(10, 11, 16, 0.82);
+  --header-border: rgba(255, 255, 255, 0.1);
   --surface-card: rgba(26, 32, 44, 0.86);
   --surface-elevated: #1e2532;
   --surface-subtle: rgba(38, 46, 61, 0.72);
@@ -100,6 +102,11 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+body {
+  /* 상단 고정 헤더(높이 65px)와 본문이 겹치지 않도록 여백 확보 */
+  padding-top: 65px;
 }
 
 /* ==========================================================================
@@ -194,19 +201,24 @@ body {
 .app-shell {
   position: relative;
   z-index: 1;
-  min-height: 100vh;
+  min-height: calc(100vh - 65px);
   display: flex;
   flex-direction: column;
 }
 
+/* 상단 반투명 글래스 헤더 (스크롤 시에도 화면 최상단에 높이 65px로 완전 고정) */
 .site-header {
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 50;
   height: 65px;
   background: var(--surface-glass);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--header-border);
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
@@ -223,7 +235,7 @@ body {
 }
 
 .brand {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 10px;
   height: 36px;
@@ -232,20 +244,28 @@ body {
   cursor: pointer;
 }
 
-.brand-icon {
+.brand-spark {
   width: 30px;
   height: 30px;
-  border-radius: 9px;
-  box-shadow: var(--shadow-sm);
+  border-radius: 8px;
+  background: transparent;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(94, 114, 235, 0.25));
+}
+
+.brand-spark img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .brand-name {
-  display: inline-flex;
-  align-items: center;
   font-size: clamp(14px, 1.6vw, 16.5px);
   font-weight: 700;
-  line-height: 1.1;
   letter-spacing: -0.02em;
   white-space: nowrap;
   overflow: hidden;
@@ -352,15 +372,17 @@ body {
   border-color: var(--google-blue);
 }
 
-/* 레퍼런스 규격 원형 SVG 테마 토글 버튼 (36x36px) */
+/* 레퍼런스 규격 원형 테마 토글 버튼 (36x36px) */
 .icon-btn {
   width: 36px;
   height: 36px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--header-border);
   background: var(--surface-elevated);
   color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -370,20 +392,7 @@ body {
 
 .icon-btn:hover {
   transform: scale(1.06);
-  border-color: var(--google-blue);
-}
-
-/* 라이트/다크 SVG 아이콘 자동 전환 */
-.icon-sun {
-  display: none;
-}
-
-[data-theme="dark"] .icon-moon {
-  display: none;
-}
-
-[data-theme="dark"] .icon-sun {
-  display: block;
+  border-color: var(--border-strong);
 }
 
 /* 크롬북 확장 앱 다운로드 캡슐 버튼 */

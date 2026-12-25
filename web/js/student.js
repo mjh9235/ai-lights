@@ -31,6 +31,8 @@
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem(THEME_KEY, next);
 
+    const icon = $('themeToggleIcon');
+    if (icon) icon.textContent = next === 'dark' ? '☀️' : '🌙';
     const toggleBtn = $('themeToggleBtn');
     if (toggleBtn) {
       const label = next === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환';
